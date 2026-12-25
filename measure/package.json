@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "fork": "anvil --fork-url https://bsc-testnet-rpc.publicnode.com --port 8597 --chain-id 97 --silent",
-    "season": "node season.ts"
+    "season": "node season.ts",
+    "record": "node record.ts"
   },
   "dependencies": {
     "@zama-fhe/sdk": "3.10.0",

@@ -8,3 +8,7 @@ broadcast/
 out-dev/
 cache-dev/
 measure/anvil.log
+dist/
+dist-server/
+test-results/
+playwright-report/

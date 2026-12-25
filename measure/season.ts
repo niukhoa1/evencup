@@ -6,67 +6,12 @@
 //
 //   npm run fork      (in one terminal)
 //   npm run season    (in another)
-import { readFileSync, writeFileSync } from "node:fs";
-import { createConfig } from "@zama-fhe/sdk/viem";
-import { ZamaSDK, memoryStorage } from "@zama-fhe/sdk";
-import { node } from "@zama-fhe/sdk/node";
-import { bscTestnet } from "@zama-fhe/sdk/chains";
+import { writeFileSync } from "node:fs";
+import { encodeDeployData, type Address, type TransactionReceipt } from "viem";
 import {
-  createPublicClient, createTestClient, createWalletClient, encodeDeployData, encodeFunctionData, http, parseAbi,
-  type Address, type Hex, type TransactionReceipt,
-} from "viem";
-import { bscTestnet as chain } from "viem/chains";
-
-const FORK = "http://127.0.0.1:8597";
-const LIVE = "https://bsc-testnet-rpc.publicnode.com";
-const CUSDC: Address = "0xbD875FBC6048461f703691793049Da082CeF9e78";
-const USDC: Address = "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC";
-const UNIT = 100_000_000n;
-const WITHDRAWAL = 96n * UNIT;
-const TX_GAS_CAP = 16_777_216n;
-
-const fork = createPublicClient({ chain, transport: http(FORK, { timeout: 120_000 }) });
-const test = createTestClient({ chain, mode: "anvil", transport: http(FORK, { timeout: 120_000 }) });
-const wallet = createWalletClient({ chain, transport: http(FORK, { timeout: 120_000 }) });
-const live = createPublicClient({ chain, transport: http(LIVE) });
-
-// Addresses without a known key. The fork lets us act for them.
-const who = (n: number) => ("0x" + (0xe7e2c000 + n).toString(16).padStart(40, "0")) as Address;
-const deployer = who(1), operator = who(2), sponsor = who(3);
-const charities = [who(11), who(12), who(13), who(14), who(15)]; // the first one is the clinic
-
-const artifact = (name: string) => {
-  const a = JSON.parse(readFileSync(new URL(`../contracts/out/${name}.sol/${name}.json`, import.meta.url), "utf8"));
-  return { abi: a.abi, bytecode: a.bytecode.object as Hex };
-};
-const Cup = artifact("Evencup"), Vault = artifact("PayoutVault");
-const erc20 = parseAbi(["function mint(address,uint256)", "function approve(address,uint256) returns (bool)"]);
-
-async function send(label: string, from: Address, tx: { to?: Address; data: Hex }) {
-  const hash = await wallet.sendTransaction({ account: from, ...tx, gas: 90_000_000n, chain } as any);
-  const receipt = await fork.waitForTransactionReceipt({ hash });
-  if (receipt.status !== "success") throw new Error(`${label} reverted`);
-  return receipt;
-}
-const call = (label: string, from: Address, to: Address, abi: any, functionName: string, args: any[] = []) =>
-  send(label, from, { to, data: encodeFunctionData({ abi, functionName, args }) });
-
-async function sdkFor(user: Address) {
-  return new ZamaSDK(createConfig({
-    chains: [{ ...bscTestnet, network: LIVE } as any], publicClient: live as any,
-    walletClient: createWalletClient({ chain, transport: http(LIVE), account: user }),
-    relayers: { [bscTestnet.id]: node({ poolSize: 1 } as any) } as any, storage: memoryStorage, telemetry: "off",
-  } as any));
-}
-
-const encryptMs: number[] = [];
-async function encryptList(sdk: ZamaSDK, cup: Address, user: Address, mask: bigint) {
-  const values = Array.from({ length: 64 }, (_, h) => ({ type: "ebool" as const, value: ((mask >> BigInt(h)) & 1n) === 1n }));
-  const t = performance.now();
-  const e: any = await sdk.encrypt({ values, contractAddress: cup, userAddress: user } as any);
-  encryptMs.push(Math.round(performance.now() - t));
-  return { ticks: e.encryptedValues as Hex[], proof: e.inputProof as Hex };
-}
+  CUSDC, Cup, TX_GAS_CAP, UNIT, USDC, Vault, WITHDRAWAL, call, charities, deployer, encryptList, encryptMs, erc20, fork, forkBlock,
+  operator, sdkFor, send, sponsor, test,
+} from "./harness.ts";
 
 /** Shape of a receipt: emitters, event types and sizes, without the ciphertext handles. */
 const shape = (r: TransactionReceipt) => r.logs.map((l) => `${l.address}|${l.topics[0]}|${l.topics.length}|${l.data.length}`);
@@ -114,12 +59,6 @@ async function season(masks: bigint[]) {
   return { steps, proofBytes };
 }
 
-await test.setBlockGasLimit({ gasLimit: 100_000_000n });
-for (const a of [deployer, operator, sponsor, ...charities]) {
-  await test.setBalance({ address: a, value: 10n ** 20n });
-  await test.impersonateAccount({ address: a });
-}
-
 const CLINIC = 0xff_0000_00ffn; // 16 clients, half of them with a limit of two units
 const start = await test.snapshot();
 const alone = await season([CLINIC, 0n, 0n]);
@@ -141,7 +80,7 @@ const rows = Object.keys(alone.steps).map((step) => {
 const closeGasOfLargest = Number(largest.steps.close.gasUsed);
 const report = {
   what: "One round on a local fork of BSC testnet with real Zama contracts and real input proofs",
-  forkBlock: Number(await fork.getBlockNumber()), date: new Date().toISOString(),
+  forkBlock, date: new Date().toISOString(),
   cards: 64, charities: 3, transactionGasCap: Number(TX_GAS_CAP), proofBytes: alone.proofBytes, encryptMs, rows,
   largestSeason: { charities: 5, cards: 64, closeGas: closeGasOfLargest, settleGas: Number(largest.steps.settle.gasUsed), fitsOneTransaction: BigInt(closeGasOfLargest) < TX_GAS_CAP },
 };

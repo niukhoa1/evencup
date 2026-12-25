@@ -1,0 +1,177 @@
+[
+  {
+    "what": "Publish the exact monthly total",
+    "file": "src/Evencup.sol",
+    "find": "FHE.allowTransient(total, address(token));",
+    "replace": "FHE.allowTransient(total, address(token)); FHE.makePubliclyDecryptable(total);",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Let charities open the monthly total",
+    "file": "src/Evencup.sol",
+    "find": "FHE.allowTransient(total, address(token));",
+    "replace": "FHE.allowTransient(total, address(token)); for (uint256 q; q < n; ++q) FHE.allow(total, _charities[q]);",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Publish what every card gets",
+    "file": "src/Evencup.sol",
+    "find": "FHE.allow(pay, operator);",
+    "replace": "FHE.allow(pay, operator); FHE.makePubliclyDecryptable(pay);",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Publish the lists",
+    "file": "src/Evencup.sol",
+    "find": "            stored[h] = tick;",
+    "replace": "            stored[h] = tick; FHE.makePubliclyDecryptable(tick);",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Let charities open the amounts from the second month on",
+    "file": "src/Evencup.sol",
+    "find": "FHE.allow(pay, operator);",
+    "replace": "FHE.allow(pay, operator); if (round > 1) { for (uint256 q; q < n; ++q) FHE.allow(pay, _charities[q]); }",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Let charities open the lists from the second month on",
+    "file": "src/Evencup.sol",
+    "find": "            stored[h] = tick;",
+    "replace": "            stored[h] = tick; if (closedRounds > 0) { for (uint256 q; q < _charities.length; ++q) FHE.allow(tick, _charities[q]); }",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Show the operator how many charities offered",
+    "file": "src/Evencup.sol",
+    "find": "euint8 pay = FHE.min(FHE.sum(votes), _limits[h]);",
+    "replace": "euint8 sv = FHE.sum(votes); FHE.allow(sv, operator); euint8 pay = FHE.min(sv, _limits[h]);",
+    "noticedBy": "test_completeListOfReadRights"
+  },
+  {
+    "what": "Drop the limit per card",
+    "file": "src/Evencup.sol",
+    "find": "FHE.min(FHE.sum(votes), _limits[h])",
+    "replace": "FHE.sum(votes)",
+    "noticedBy": "testFuzz_everyCardIsMinOfVotesAndLimit"
+  },
+  {
+    "what": "Accept lists with more ticks than seats",
+    "file": "src/Evencup.sol",
+    "find": "FHE.le(FHE.sum(ones), seats)",
+    "replace": "FHE.le(FHE.sum(ones), uint8(64))",
+    "noticedBy": "test_allCardsTickedIsRejected"
+  },
+  {
+    "what": "Allow a withdrawal that does not cover the dearest month",
+    "file": "src/Evencup.sol",
+    "find": "if (s.vault.withdrawal() != maxUnits * s.unit || s.vault.rounds() != s.rounds) revert BadSetup();",
+    "replace": "",
+    "noticedBy": "test_setupRulesAreEnforced"
+  },
+  {
+    "what": "Allow so many units that the total overflows",
+    "file": "src/Evencup.sol",
+    "find": "if (limitSum > type(uint8).max) revert BadSetup();",
+    "replace": "",
+    "noticedBy": "test_roundTotalCannotWrap"
+  },
+  {
+    "what": "Let a charity be the sponsor",
+    "file": "src/Evencup.sol",
+    "find": " || c == sponsor_",
+    "replace": "",
+    "noticedBy": "test_setupRulesAreEnforced"
+  },
+  {
+    "what": "Let a charity be the payout operator",
+    "file": "src/Evencup.sol",
+    "find": " || c == operator_",
+    "replace": "",
+    "noticedBy": "test_setupRulesAreEnforced"
+  },
+  {
+    "what": "Withdraw before the month is closed",
+    "file": "src/PayoutVault.sol",
+    "find": "withdrawals >= season.closedRounds()",
+    "replace": "withdrawals >= rounds",
+    "noticedBy": "test_noWithdrawalBeforeARoundCloses"
+  },
+  {
+    "what": "Let strangers vote to end the season",
+    "file": "src/Evencup.sol",
+    "find": "    function voteToEnd() external {\n        if (!isCharity[msg.sender]) revert NotCharity();",
+    "replace": "    function voteToEnd() external {",
+    "noticedBy": "test_strangersCannotVoteOrTouchTheVault"
+  },
+  {
+    "what": "Let one charity vote twice",
+    "file": "src/Evencup.sol",
+    "find": "if (votedToEnd[msg.sender]) revert AlreadyVoted();",
+    "replace": "",
+    "noticedBy": "test_unanimousVoteEndsEarlyAndRefunds"
+  },
+  {
+    "what": "Settle before all withdrawals are made",
+    "file": "src/Evencup.sol",
+    "find": "if (vault.withdrawals() != closedRounds) revert WithdrawalsPending();",
+    "replace": "",
+    "noticedBy": "test_settlingWaitsForTheSeasonAndItsWithdrawals"
+  },
+  {
+    "what": "Drop the season's own check against settling twice",
+    "file": "src/Evencup.sol",
+    "find": "if (phase != Phase.Finished || settled) revert WrongPhase();",
+    "replace": "if (phase != Phase.Finished) revert WrongPhase();",
+    "noticedBy": "testFuzz_settlingReturnsEverythingAndSaysNothing"
+  },
+  {
+    "what": "Let anyone trigger a refund from the vault",
+    "file": "src/PayoutVault.sol",
+    "find": "        if (msg.sender != address(season)) revert NotAllowed();\n        if (!locked || refunded)",
+    "replace": "        if (!locked || refunded)",
+    "noticedBy": "test_strangersCannotVoteOrTouchTheVault"
+  },
+  {
+    "what": "Leave part of the left-over money behind",
+    "file": "src/Evencup.sol",
+    "find": "        token.confidentialTransfer(address(vault), token.confidentialBalanceOf(address(this)));\n",
+    "replace": "",
+    "noticedBy": "testFuzz_settlingReturnsEverythingAndSaysNothing"
+  },
+  {
+    "what": "Refund more than is left",
+    "file": "src/PayoutVault.sol",
+    "find": "uint64 rest = contribution * n - withdrawal * withdrawals;",
+    "replace": "uint64 rest = contribution * n;",
+    "noticedBy": "testFuzz_settlingReturnsEverythingAndSaysNothing"
+  },
+  {
+    "what": "Publish the left-over amount",
+    "file": "src/Evencup.sol",
+    "find": "        token.confidentialTransfer(address(vault), token.confidentialBalanceOf(address(this)));\n",
+    "replace": "        FHE.makePubliclyDecryptable(token.confidentialBalanceOf(address(this)));\n        token.confidentialTransfer(address(vault), token.confidentialBalanceOf(address(this)));\n",
+    "noticedBy": "test_anEmptyListLooksLikeAFullOne"
+  },
+  {
+    "what": "Accept an old sealed list again",
+    "file": "src/Evencup.sol",
+    "find": "_usedInput[msg.sender][input] = true;",
+    "replace": "",
+    "noticedBy": "test_sameCiphertextTwiceIsRejected"
+  },
+  {
+    "what": "Allow months that never end",
+    "file": "src/Evencup.sol",
+    "find": "if (s.roundLength > MAX_ROUND_LENGTH) revert BadSetup();",
+    "replace": "",
+    "noticedBy": "test_setupRulesAreEnforced"
+  },
+  {
+    "what": "Allow a roster too large for one transaction",
+    "file": "src/Evencup.sol",
+    "find": "if (n * cards > MAX_LISTED_VALUES) revert BadSetup();",
+    "replace": "",
+    "noticedBy": "test_seasonSizeIsCapped"
+  }
+]

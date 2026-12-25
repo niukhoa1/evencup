@@ -1,23 +1,23 @@
 {
   "what": "One round on a local fork of BSC testnet with real Zama contracts and real input proofs",
-  "forkBlock": 150569296,
-  "date": "2026-12-25T16:56:24.890Z",
+  "forkBlock": 150587413,
+  "date": "2026-12-25T19:13:21.329Z",
   "cards": 64,
   "charities": 3,
   "transactionGasCap": 16777216,
   "proofBytes": 2246,
   "encryptMs": [
-    18717,
-    8076,
-    8752,
-    12004,
-    10060,
-    10101,
-    15549,
-    10935,
-    8445,
-    6700,
-    8135
+    28428,
+    11208,
+    10191,
+    17353,
+    11238,
+    8143,
+    17212,
+    11457,
+    10091,
+    12343,
+    13190
   ],
   "rows": [
     {
@@ -38,25 +38,25 @@
     },
     {
       "step": "submit 1",
-      "gasAlone": 10798321,
-      "gasShared": 10798321,
+      "gasAlone": 10798261,
+      "gasShared": 10798273,
       "differencePercent": 0,
       "fitsOneTransaction": true,
       "sameEvents": true
     },
     {
       "step": "submit 2",
-      "gasAlone": 10798189,
-      "gasShared": 10798273,
+      "gasAlone": 10798357,
+      "gasShared": 10798249,
       "differencePercent": 0.001,
       "fitsOneTransaction": true,
       "sameEvents": true
     },
     {
       "step": "submit 3",
-      "gasAlone": 10798321,
-      "gasShared": 10798225,
-      "differencePercent": 0.001,
+      "gasAlone": 10798213,
+      "gasShared": 10798165,
+      "differencePercent": 0,
       "fitsOneTransaction": true,
       "sameEvents": true
     },
