@@ -1,0 +1,36 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib", "node_modules"]
+test = "test"
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+# For the test runner only: comparing two whole seasons needs more room than one block. Zama's own limits still apply.
+gas_limit = "1000000000000"
+memory_limit = 1073741824
+optimizer_runs = 800
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@fhevm/forge/=node_modules/@fhevm/forge/src/",
+  "@fhevm/solidity/=node_modules/@fhevm/solidity/",
+  "encrypted-types/=node_modules/encrypted-types/",
+  "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+  "@openzeppelin/confidential-contracts/=node_modules/@openzeppelin/confidential-contracts/",
+  "@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable/",
+]
+
+[rpc_endpoints]
+bsc_testnet = "https://bsc-testnet-dataseed.bnbchain.org"
+
+[lint]
+lint_on_build = false
+
+[fuzz]
+runs = 24
+
+# Faster compile for everyday test runs: FOUNDRY_PROFILE=dev forge test
+[profile.dev]
+optimizer = false
+out = "out-dev"
+cache_path = "cache-dev"

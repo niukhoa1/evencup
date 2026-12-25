@@ -1,0 +1,103 @@
+{
+  "what": "One round on a local fork of BSC testnet with real Zama contracts and real input proofs",
+  "forkBlock": 150569296,
+  "date": "2026-12-25T16:56:24.890Z",
+  "cards": 64,
+  "charities": 3,
+  "transactionGasCap": 16777216,
+  "proofBytes": 2246,
+  "encryptMs": [
+    18717,
+    8076,
+    8752,
+    12004,
+    10060,
+    10101,
+    15549,
+    10935,
+    8445,
+    6700,
+    8135
+  ],
+  "rows": [
+    {
+      "step": "deploy vault",
+      "gasAlone": 1338556,
+      "gasShared": 1338556,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "deploy season",
+      "gasAlone": 2887640,
+      "gasShared": 2887640,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "submit 1",
+      "gasAlone": 10798321,
+      "gasShared": 10798321,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "submit 2",
+      "gasAlone": 10798189,
+      "gasShared": 10798273,
+      "differencePercent": 0.001,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "submit 3",
+      "gasAlone": 10798321,
+      "gasShared": 10798225,
+      "differencePercent": 0.001,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "open",
+      "gasAlone": 736575,
+      "gasShared": 736575,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "close",
+      "gasAlone": 11808699,
+      "gasShared": 11808699,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "withdraw",
+      "gasAlone": 453956,
+      "gasShared": 453956,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    },
+    {
+      "step": "settle",
+      "gasAlone": 1814546,
+      "gasShared": 1814546,
+      "differencePercent": 0,
+      "fitsOneTransaction": true,
+      "sameEvents": true
+    }
+  ],
+  "largestSeason": {
+    "charities": 5,
+    "cards": 64,
+    "closeGas": 14743433,
+    "settleGas": 2515574,
+    "fitsOneTransaction": true
+  }
+}
