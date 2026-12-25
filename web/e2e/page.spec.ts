@@ -160,6 +160,23 @@ for (const size of sizes) {
   });
 }
 
+for (const size of sizes.slice(1)) {
+  test(`${size.width}: links on the page lead to the right place`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    for (const [link, heading] of [["Read the limits", "What it does not hide"], ["See if you can tell", "Can you tell who helped?"]]) {
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.getByRole("link", { name: link }).first().click();
+      const title = page.getByRole("heading", { name: heading });
+      await expect(title).toBeInViewport();
+      await page.waitForTimeout(700);
+      const top = await title.evaluate((e) => e.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(0);
+      expect(top).toBeLessThan(size.height / 2);
+    }
+  });
+}
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("the page can still be read", async ({ page }) => {

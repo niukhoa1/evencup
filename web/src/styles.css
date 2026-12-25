@@ -404,3 +404,8 @@ th { font-weight: 500; }
   .rights tbody td { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-md); align-items: center; } .rights .cup { margin: 0; } .rights td > span { max-width: none; }
 }
 @media (max-width: 22rem) { .tiles { padding-inline: 0; } .tile__pick { font-size: 0.6875rem; letter-spacing: -0.02em; } .tile__pick svg { margin-right: 0; } }
+/* ---------- below the first screens ----------
+   These sections are laid out when they come near. Opening the page then lays out about half as many elements.
+   The heights are estimates that only the scroll bar uses until then. */
+.month, .family, .rules, .broken, .open, .limits, .run { content-visibility: auto; contain-intrinsic-height: auto 900px; }
+@media (max-width: 40rem) { .month, .family, .rules, .broken, .open, .limits, .run { contain-intrinsic-height: auto 1300px; } }
