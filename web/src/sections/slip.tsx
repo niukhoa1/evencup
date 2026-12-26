@@ -37,7 +37,7 @@ export function Slip() {
           <div><dt>Most this card can get</dt><dd className="fig">200</dd></div>
           <div><dt>Charities told about each other</dt><dd>none</dd></div>
         </dl>
-        <p className="paper__foot">You decide who sees this slip. A charity that reads the amount can sometimes tell whether another one helped.</p>
+        <p className="paper__foot">You decide who sees this slip.</p>
       </div>
     </div>
   );
