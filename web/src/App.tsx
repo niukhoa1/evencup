@@ -1,14 +1,16 @@
 import type { CSSProperties } from "react";
 import broken from "./data/broken.json";
+import live from "./data/live.json";
 import season from "./data/season.json";
 import { gas, gasCap, largestClose, limits, listNoise, readers, testCount } from "./content/evidence.ts";
 import { Demo } from "./sections/demo.tsx";
+import { Live } from "./sections/live.tsx";
 import { Slip } from "./sections/slip.tsx";
 import { Tests } from "./sections/tests.tsx";
 import { TwoMonths } from "./sections/two-months.tsx";
 import { CopyButton } from "./ui/copy-button.tsx";
 import { Cup, CupDefs, Mark } from "./ui/cup.tsx";
-import { figure } from "./ui/format.ts";
+import { day, figure } from "./ui/format.ts";
 
 const COMMANDS = `git submodule update --init
 cd contracts
@@ -35,6 +37,7 @@ export function App() {
         <nav aria-label="Page">
           <a className="nav__more" href="#month">How it works</a>
           <a className="nav__more" href="#tests">Tests</a>
+          <a className="nav__more" href="#live">On testnet</a>
           <a href="#limits">What it does not hide</a>
         </nav>
       </header>
@@ -43,7 +46,10 @@ export function App() {
         <section className="hero container">
           <h1>Try to find out who helped.</h1>
           <div className="hero__row">
-            <p className="lead">Evencup lets several charities top up the same family to a fair amount. None is told who else helped.</p>
+            <div className="hero__say">
+              <p className="lead">Evencup lets several charities top up the same family to a fair amount. None is told who else helped.</p>
+              <p className="caption">A whole season ran on BNB Smart Chain testnet. <a href="#live">See what it shows</a></p>
+            </div>
             <div className="hero__actions">
               <a className="btn btn--ink" href="#try">See if you can tell</a>
               <a className="btn btn--stock" href="#limits">Read the limits</a>
@@ -114,6 +120,10 @@ export function App() {
           </div>
         </section>
 
+        <section className="live container" id="live">
+          <Live />
+        </section>
+
         <section className="open" id="open">
           <div className="container open__grid">
             <div className="open__head">
@@ -145,7 +155,7 @@ export function App() {
             <div className="cmd"><pre tabIndex={0} aria-label="Commands"><code>{COMMANDS}</code></pre><CopyButton text={COMMANDS}>Copy commands</CopyButton></div>
           </div>
           <div className="faq">
-            <details><summary>Is it running anywhere?</summary><p>Not in public yet. There are no public transactions and no contract addresses. Opening sealed values on the public testnet still has to be shown.</p></details>
+            <details><summary>Is it running anywhere?</summary><p>One season ran on BNB Smart Chain testnet on {day(live.date)} and is finished. <a href="#live">See what each side could open</a>. This page only shows records. It sends nothing to a chain.</p></details>
             <details><summary>Can I cheat in the test above?</summary><p>Yes. The answers are a file of this page, so that it works without a server. The hash shows that they were fixed before you chose.</p></details>
             <details><summary>Why not publish the exact total?</summary><p>Add one card and watch the total. If it does not move, that family has already reached its limit through others. A test shows this leak: <code className="fig">test_control_exactTotalsWouldGiveItAway</code></p></details>
             <details><summary>When is something simpler better?</summary><p>If every charity can be online at the same time and trusts one operator, adding masked numbers is simpler.</p></details>

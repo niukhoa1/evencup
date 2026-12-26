@@ -53,6 +53,21 @@ test("the gas figures are the measured ones", () => {
   assert.equal(facts.largestClose, measured.largestSeason.closeGas);
 });
 
+test("the public season on the page is the recorded one", () => {
+  const season = JSON.parse(read("measure/live-season.json")), page = JSON.parse(read("web/src/data/live.json"));
+  assert.equal(season.chainId, 97);
+  assert.equal(page.months.length, 3);
+  for (const [i, m] of page.months.entries()) {
+    const { lists, opened } = season.rounds[i];
+    const due = Array.from({ length: 64 }, (_, h) => Math.min(lists.filter((l: number[]) => l.includes(h)).length, h < 32 ? 1 : 2));
+    assert.deepEqual(opened.units, due);
+    assert.deepEqual([m.withdrawn, m.paid, m.families, m.accepted, m.denied], [9600, 100 * due.reduce((a, b) => a + b), due.filter(Boolean).length, 3, 3]);
+  }
+  assert.equal(new Set(page.months.map((m: any) => m.paid)).size, 3, "the page says that the opened total differs every month");
+  assert.equal(new Set(page.transactions.map((t: any) => t.hash)).size, season.transactions.length);
+  for (const hash of [...page.months.map((m: any) => m.payment), ...page.transactions.map((t: any) => t.hash)]) assert.match(hash, /^0x[0-9a-f]{64}$/);
+});
+
 test("the page keeps its promises about words", () => {
   const text = JSON.stringify(facts);
   assert.doesNotMatch(text, /—|–/);

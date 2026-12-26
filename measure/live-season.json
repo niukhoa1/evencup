@@ -1,0 +1,1492 @@
+{
+ "what": "One season on the public BSC testnet. Amounts and answers were opened by their owners through Zama. The access list denied the charities the amounts; the SDK stops such a request before it is sent. Invented families.",
+ "date": "2026-12-26T04:38:59.089Z",
+ "chainId": 97,
+ "roundSeconds": 300,
+ "addresses": {
+  "season": "0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19",
+  "vault": "0x9b8047a9f4c975ff8477ed27e55aa57f126d5246",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "operator": "0xdd1638b3529b57a2d5116EE16a457e3D12860DF7",
+  "sponsor": "0x93693F412A56368F3bD188D4d053A16b350fCD5A",
+  "charities": [
+   "0x57F7332815ef72b057d6F27a5db66BCb0F0f5125",
+   "0xa5939dA60Fd3C1021634dF527A3CB4A4FBF9593A",
+   "0xE1872042890f889757DB45fA3a6d0a1cABB7D513"
+  ]
+ },
+ "rounds": [
+  {
+   "month": 1,
+   "asked": [
+    34,
+    37,
+    40,
+    44,
+    47,
+    49,
+    52,
+    53,
+    54,
+    55,
+    61,
+    63
+   ],
+   "lists": [
+    [
+     4,
+     7,
+     14,
+     15,
+     17,
+     19,
+     28,
+     29,
+     34,
+     37,
+     40,
+     44,
+     47,
+     49,
+     52,
+     53,
+     54,
+     55,
+     61,
+     63
+    ],
+    [
+     0,
+     4,
+     10,
+     11,
+     14,
+     20,
+     23,
+     27,
+     28,
+     30,
+     31,
+     34,
+     35,
+     37,
+     39,
+     40,
+     41,
+     42,
+     43,
+     46,
+     48,
+     52,
+     53,
+     55
+    ],
+    [
+     1,
+     2,
+     6,
+     10,
+     12,
+     13,
+     15,
+     16,
+     17,
+     19,
+     21,
+     23,
+     26,
+     32,
+     34,
+     35,
+     44,
+     46,
+     49,
+     50,
+     51,
+     54,
+     56,
+     58
+    ]
+   ],
+   "answers": "111101111100",
+   "salt": "bfcff7967813402573b63a71cee8f107",
+   "commitment": "8e8d886c75ce71c61d56a4ce07df3165ca698e247b3131be3f7790199a39cf21",
+   "sealedAmounts": [
+    "0x3a21ad44593a3c20cd43dd12013d1329bdc482de0fff00000000000000610200",
+    "0x0e0416b8462cf1d39304053a749e0595ce1dfaa6ebff00000000000000610200",
+    "0x504c6d1a7a0116d46f12a57e1a35705704b5201c4cff00000000000000610200",
+    "0x8ba7e8ccbb3be47256761a6f2004ccc3e65a7bffd6ff00000000000000610200",
+    "0x8f8ee19d1ab8a42c598b49ffa83f5bbd627004e922ff00000000000000610200",
+    "0x7bd5cd54847a27286d48d14910f46b030552b71f10ff00000000000000610200",
+    "0x6e3f70815e968c42f81e0af6096822c769b52d46beff00000000000000610200",
+    "0xf1c3b25deb784fef68e5e2016fc93988677bf8022eff00000000000000610200",
+    "0x45c687f0f77c7008f5cde5a24a028ce630f9af89dcff00000000000000610200",
+    "0x87de7efeb4f67a7e75561494226d2e66de176cc84fff00000000000000610200",
+    "0xdeae9d28cbac7efb4e26c7c52cddcf07639e3c4d3aff00000000000000610200",
+    "0x958414cb76a7d30df80b5ca0616d653f88195698e7ff00000000000000610200",
+    "0x5581e46b5303a7b07be40a82159602f23fb2f459dbff00000000000000610200",
+    "0x8f5746ba21506193bfc5a6d8c57d1b8d32909ab4cbff00000000000000610200",
+    "0xd45e7c9952847ea74d65df894c0e57772b19052f02ff00000000000000610200",
+    "0xa1c11b36afb94b432b5fce5c109ea16af92635b79dff00000000000000610200",
+    "0x3fdf6c3a36c7429ea40710d923e4b20ab22a15702fff00000000000000610200",
+    "0x29f4c65ddb18b29f92fd76ceb68354b76588671cbcff00000000000000610200",
+    "0xd31bf991542a425de36949751dfa58f26ac30704d3ff00000000000000610200",
+    "0xdfe344b91c260d3da8b0f06d5e0e89dc731451531aff00000000000000610200",
+    "0x790e938906b06261e8b3b32c5a176bb9588b9c8094ff00000000000000610200",
+    "0xf49d99dd423215359de08ecef03a7d22f9556ca7b0ff00000000000000610200",
+    "0x1966c6e3757391a4bf812e7b7d483dec56fe121f06ff00000000000000610200",
+    "0xe950f4cd2b2a8cd72711ea8e785db5a79b16c1c83dff00000000000000610200",
+    "0x5a62f7ccc5e78030517937f7ee2ddf6a0c0508950cff00000000000000610200",
+    "0x7cb22da380949077a9ddc302ae47744cc64a1b8b35ff00000000000000610200",
+    "0x3f4905065f8a5b1d1f3ea0255502ab28bf005d4581ff00000000000000610200",
+    "0x344480832c2c078004aa00215e8f537ff7122b4934ff00000000000000610200",
+    "0xc37d6f3a93a790be9cc126a698c880ddacdda918b1ff00000000000000610200",
+    "0x21df5eb45bca723703f4cf02c8aa7b61339a3b4fc9ff00000000000000610200",
+    "0x6e962fab210311040f10f7ff8b660c0ea348a2055cff00000000000000610200",
+    "0xbe4d6d5566b3c2a381b2bf159bb91980bd022dcbbeff00000000000000610200",
+    "0x3223d1e749c33ffbeb5228c494b99b6dea117e80fcff00000000000000610200",
+    "0x53ef92141a1a8a27920b516d207c7d88d4815455c5ff00000000000000610200",
+    "0x7f54c4ce2c0652bf3a7f70202f2912f4642123c78cff00000000000000610200",
+    "0x131425ca6c9176a1f7b7614f19fba148013afdf3cfff00000000000000610200",
+    "0x50981210ad34bbbe0e4edef974ba72eebc2a31130dff00000000000000610200",
+    "0x310cae314be11341b6ea4fa7a36f7b2a882367272cff00000000000000610200",
+    "0x8668cfcc8c2d96ec2d3550fb135810d5ccfac5faf8ff00000000000000610200",
+    "0x98a6f9a58ce639661d32b10c9fef6f3891e537e14dff00000000000000610200",
+    "0xdfa34c56240ac2423a7f9501a5b1cf38f63b20596bff00000000000000610200",
+    "0xe0dd8d512435b20a0a48ebb338e26384354e7ca93aff00000000000000610200",
+    "0x8cca22fac5a7d2e116a68ab09af66666a52d2db511ff00000000000000610200",
+    "0xd6f56e77d76535146fc3f414d2e18553af38361814ff00000000000000610200",
+    "0x30471a99278bb3a605fa58fd142a52c4efb346e5eeff00000000000000610200",
+    "0x9f2c6713cdf38029f61e8ba9a4b876902984652afcff00000000000000610200",
+    "0xaa144279dfd63a64e8c92813577e4a184c43a47f2cff00000000000000610200",
+    "0x7b3859b9e7667dc22bb18cdd0cf8a1ef70ae91c539ff00000000000000610200",
+    "0x2cb95d79815349bc03685fafa0f854d5b62bae561cff00000000000000610200",
+    "0x9e951d2e334e59b3b6ad4013bd778b17f9a749a9baff00000000000000610200",
+    "0x3e12141f31caf2d9b61fa7a81d8f8bfe9b6d50d4f8ff00000000000000610200",
+    "0x226987b40dfdaa782fa5bdc14360044d1d2d2ead8dff00000000000000610200",
+    "0x0606fa81e0e6eee5d77a83aa26666315477c24a882ff00000000000000610200",
+    "0x3b3454e779361346f495bbc8d76631867e11265c3cff00000000000000610200",
+    "0xf97bb096cbd56c8dce787c53e88b6779f6011e634aff00000000000000610200",
+    "0x57ede43303556406a5071c677b2b3190e79971092cff00000000000000610200",
+    "0x7c2cb52cc98d95bbf0a1f2aa06faf9b9aeee8c9e39ff00000000000000610200",
+    "0x2c6d9096c300472e7f099443132efe56b73e09d355ff00000000000000610200",
+    "0xdd373df52c979c0d9aa300de6e9291c13242e27fabff00000000000000610200",
+    "0x0bbcaa9229c9c9be59d9637fb2eec96aa57df03398ff00000000000000610200",
+    "0xf9afa683f8c5e7ff5b90e704c55475278a6c5e4c4aff00000000000000610200",
+    "0x3affc5ed20b9521dc734f8d4aad2a6aa1df42b4c1eff00000000000000610200",
+    "0x67ccacdd25a69fd1cfa83adf0a465a1de6f91534e2ff00000000000000610200",
+    "0x85b02e94c77a94ae10bdfd7740bb7e57e0ac1e8e04ff00000000000000610200"
+   ],
+   "opened": {
+    "units": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     2,
+     2,
+     0,
+     2,
+     0,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "accepted": [
+     true,
+     true,
+     true
+    ],
+    "deniedByAccessList": 3
+   }
+  },
+  {
+   "month": 2,
+   "asked": [
+    34,
+    35,
+    40,
+    46,
+    48,
+    49,
+    51,
+    53,
+    55,
+    56,
+    60,
+    61
+   ],
+   "lists": [
+    [
+     1,
+     4,
+     5,
+     10,
+     13,
+     16,
+     20,
+     21,
+     34,
+     35,
+     40,
+     46,
+     48,
+     49,
+     51,
+     53,
+     55,
+     56,
+     60,
+     61
+    ],
+    [
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     14,
+     15,
+     17,
+     19,
+     20,
+     21,
+     25,
+     27,
+     28,
+     30,
+     33,
+     38,
+     41,
+     43,
+     44,
+     49,
+     52,
+     54
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     9,
+     10,
+     13,
+     14,
+     16,
+     17,
+     24,
+     25,
+     26,
+     27,
+     33,
+     34,
+     46,
+     47,
+     58,
+     59,
+     60,
+     62,
+     63
+    ]
+   ],
+   "answers": "100101000010",
+   "salt": "f49cde1687ac738545126f28baebe6b2",
+   "commitment": "665423d576f54fcddeae76247b99bd4ce456c08ae9eb9ca6204f8788038158b9",
+   "sealedAmounts": [
+    "0xf9fd4a1a57b96741231f58f12b78044310230bce2bff00000000000000610200",
+    "0x49e6528fb132d7fece040740ac26196ec7ba43404cff00000000000000610200",
+    "0x20381c9b519c0b60a9df27d25a8fa25ee6a43b8ef4ff00000000000000610200",
+    "0xd01a48ac45d8a57bb2e18fa1f8315bf1f84a415debff00000000000000610200",
+    "0xd0594a3c8b129601599ac4638d84818e568cae2600ff00000000000000610200",
+    "0xef24262cf5c71b79ed19d1f7480679c04ae1aef0ddff00000000000000610200",
+    "0x5c3e906aa097a51c1fee2f20adba79f8c132493692ff00000000000000610200",
+    "0x15bb5b9de2c512fe739a72d5f194c96fdfec66709eff00000000000000610200",
+    "0xf6f27ad0050d8a4ffd3fcd0121973e91dffc357e9aff00000000000000610200",
+    "0x1857261b19689a49a5181b0ac457bcafd9d3524798ff00000000000000610200",
+    "0x068661fd8d15977ba235c5fc1b8985b25f46c8155fff00000000000000610200",
+    "0x999ede2ba1177d4fd1936008ec880df1d7364569b1ff00000000000000610200",
+    "0x2889d9ad966bafbfb665972db2c318e6136c1bea1aff00000000000000610200",
+    "0x9213a0450b9455b0e73cc620847ff893a045447c75ff00000000000000610200",
+    "0x22487fba8ca7adf52113c8feca74838d4d41ddf7c6ff00000000000000610200",
+    "0x21ff4f4625037e1e3bfc7bc3c3b928801a0d8cb9a7ff00000000000000610200",
+    "0x04e95f49e4a05614bf1951e84b0134bf389cf7517fff00000000000000610200",
+    "0xfc4e727860386780064bc40cd2086ecfbcdb4a398dff00000000000000610200",
+    "0x4ee71d0e5435e76172b260d1b6e41068cfb5d70398ff00000000000000610200",
+    "0x8f74125814b45186ef330ffe70b830ff68c320e251ff00000000000000610200",
+    "0xbab385f08ecc430ced464453faf7a412311327e056ff00000000000000610200",
+    "0xf1418b5883d5c2174c8e232f1eac5ccb00bcbae190ff00000000000000610200",
+    "0xe50498b27ab7ce733ee76992da234e9b512b16a1b7ff00000000000000610200",
+    "0xba47179838bd5dcedc14c9b47ff91bcca1b8bf83afff00000000000000610200",
+    "0x84f250058a48689cda1243307bd77e2a1227e2ab27ff00000000000000610200",
+    "0x676aa8abc5bb75a12bcb4390376c96c77bd60eededff00000000000000610200",
+    "0xf320c739e74e2c243ad6a72416d8ed9071b2e54a7fff00000000000000610200",
+    "0xc5ba4cbf45a286f3772ed4def303c663ba504e76fdff00000000000000610200",
+    "0xc56669807394fb7eb772b7f100e60609bc0883d9a8ff00000000000000610200",
+    "0x0f4272ac2da38567ef887aa9853f15f06db25d0b70ff00000000000000610200",
+    "0xe552ad66dba1e600d95165d5e0acbd5968b6533e5aff00000000000000610200",
+    "0xfe14c452051c1855a6e2050fda68dfef165afcb225ff00000000000000610200",
+    "0x5b8d75622209f0475806a880e2700eea2f5e930e7cff00000000000000610200",
+    "0xff12a75410515710027cc416208d4c02c4b1cb17ebff00000000000000610200",
+    "0x34fb573fbea2d00dfdee307053135df2469d0738acff00000000000000610200",
+    "0x142e2fc368f9bd74507c895f13423fc159f826d521ff00000000000000610200",
+    "0xb55396631dd0b002fec2d4d1b3523cf8545e96e0d4ff00000000000000610200",
+    "0xa68b8e27bdff018d24ff41240cb3f3bb92bedf2939ff00000000000000610200",
+    "0x2854be329b8af3f5a9fb38433e6523ede08a9390bbff00000000000000610200",
+    "0x418380b2f64d5cba02e42315d5aa2e735ac6da2c2fff00000000000000610200",
+    "0x76c16b16753745b8e14afe283184f7d5f9901b3599ff00000000000000610200",
+    "0xefa78d555755995dd7363bd59e38cda72d76cb167aff00000000000000610200",
+    "0x4327f1f8ed584d0160c677e93eab45ccc999d19f29ff00000000000000610200",
+    "0x39eb86c8cc3f390a507100e172ec66e8058bd0c9fdff00000000000000610200",
+    "0x19105b82645b1d9dc683c370540b3894f27074e5e1ff00000000000000610200",
+    "0x42c6437c69d3dbe686a25497049f277fb131e8cde2ff00000000000000610200",
+    "0xa5cfa7cef5bd0f992f8c4af7da8e3214fac328a922ff00000000000000610200",
+    "0x9dbfa53af5d84c6a4a51091728897c08d8016d6735ff00000000000000610200",
+    "0xc6c7a8ff221fa772681e153be5da231dc06cf5cd51ff00000000000000610200",
+    "0x9495ed642a9d6af8dc3ee5f856402694b546783e23ff00000000000000610200",
+    "0x6252d5db92abbcd2588172f84e7b76d0f5384d496dff00000000000000610200",
+    "0x72b6ce95bff1517200d5d2f5481789a1479de202d1ff00000000000000610200",
+    "0x183556de28345272ac53cfc7a9759df30749405cdcff00000000000000610200",
+    "0x3f4f7ee4573a37734a23caf8b4b53598c51f2f31f2ff00000000000000610200",
+    "0x282b91e2d8650162dd5ab3803119739a62242583b6ff00000000000000610200",
+    "0xaa94059fde72494ae243bf3173fd232807cc6b3a3cff00000000000000610200",
+    "0xdcec9ef0e20e25c4b5e4ca963d8bc29ecdd0714fb0ff00000000000000610200",
+    "0xc1ff45121ec63c65d92395275bcfcd059a8a03c32fff00000000000000610200",
+    "0x683c87c46295b1de4d85152cf4e49cf56b983526d8ff00000000000000610200",
+    "0x0e5e28cae1bedda055a4f73d5400a4b35fbf86154fff00000000000000610200",
+    "0xf5c9ecca22fa9a78006f15871134e1c3dc9cfb1616ff00000000000000610200",
+    "0x45d888c5903da25bcd0a9bd1428cd54f7d851ec725ff00000000000000610200",
+    "0x22f1bb20ba7598db8a65774b64a527a3274a909565ff00000000000000610200",
+    "0x832e33ede9b0cdd57d26a91a2699a3ba7178144cd6ff00000000000000610200"
+   ],
+   "opened": {
+    "units": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     2,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     2,
+     1,
+     1,
+     2,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "accepted": [
+     true,
+     true,
+     true
+    ],
+    "deniedByAccessList": 3
+   }
+  },
+  {
+   "month": 3,
+   "asked": [
+    34,
+    37,
+    38,
+    40,
+    41,
+    42,
+    45,
+    51,
+    52,
+    53,
+    57,
+    62
+   ],
+   "lists": [
+    [
+     11,
+     14,
+     16,
+     17,
+     19,
+     20,
+     25,
+     31,
+     34,
+     37,
+     38,
+     40,
+     41,
+     42,
+     45,
+     51,
+     52,
+     53,
+     57,
+     62
+    ],
+    [
+     1,
+     2,
+     7,
+     10,
+     12,
+     15,
+     18,
+     21,
+     23,
+     24,
+     27,
+     32,
+     35,
+     36,
+     39,
+     42,
+     44,
+     46,
+     48,
+     50,
+     52,
+     57,
+     58,
+     61
+    ],
+    [
+     5,
+     6,
+     8,
+     11,
+     12,
+     15,
+     19,
+     20,
+     21,
+     22,
+     24,
+     25,
+     27,
+     28,
+     33,
+     34,
+     35,
+     36,
+     39,
+     45,
+     48,
+     49,
+     50,
+     57
+    ]
+   ],
+   "answers": "100001101010",
+   "salt": "cfe6c5e90b96076fd75dde7693c87d93",
+   "commitment": "1d679f7c5beae1b09a37e7f0bf2e96b4a28d408f1edf151a4125dbfb7fb3a585",
+   "sealedAmounts": [
+    "0xac4ecdec22f90de578c56e21ab4ee020a271d78f85ff00000000000000610200",
+    "0x0123d5ddc1bd12e0b6ea935ebaad857f2820d02129ff00000000000000610200",
+    "0x5ba70aeeff61c8302bbadae2716988e3869fa00ee8ff00000000000000610200",
+    "0xdb1642830efdcd79e0d5e4e724e01be551ed598d12ff00000000000000610200",
+    "0xf5e0c057aad54f7ace702fcd04f1daa56228704fe9ff00000000000000610200",
+    "0x93b4f38a183a1f4d2fab7aa6d27d8b58424ef70335ff00000000000000610200",
+    "0x6dbd9a623b13061516e962b108235d6ee184a5c37eff00000000000000610200",
+    "0x9e9499f4fe9f849ba8f8395bc5d98afc997cb46ac7ff00000000000000610200",
+    "0x02084e9778ea93d4f0a24d411378a6955bd75d6d20ff00000000000000610200",
+    "0x19f87da3c2dbfe4c392fca9152a2902cd210a2ce37ff00000000000000610200",
+    "0x2f1d8d670463ef65667d9c816f40a744ddeb8907e7ff00000000000000610200",
+    "0x3545302e7bcd93d115e375f4e715439cb0313b0e03ff00000000000000610200",
+    "0x9fbba06418ef876fd4f3f46470ed5bcb4b417a7b1dff00000000000000610200",
+    "0x9eee35735aa02bd289fbc185994902f628f4388d95ff00000000000000610200",
+    "0x50d76fdce49c54eaf327179ab8942ea8ac22aa4122ff00000000000000610200",
+    "0xc25468fed53a836749aea003e32ef37aa9420cf80aff00000000000000610200",
+    "0x687c20c9d2505efa76af73c6d90993b3a56b3b6117ff00000000000000610200",
+    "0x77fded6a200a33d55b59dd77c6fdeb3b7db726bcb4ff00000000000000610200",
+    "0x67be125403b7a1495267720d3b86948dd49224eee1ff00000000000000610200",
+    "0x366931d75540026f11e1d936745a87122c0de60d0bff00000000000000610200",
+    "0xa984c14e50477bc2ff343b1b8cf2d287ac6e98a798ff00000000000000610200",
+    "0x888b2220743b399b4e6ad76fab1f6e56633b7b6ae3ff00000000000000610200",
+    "0x2e32e42f0ecfaa077dc106a5afdc5bfcb4f421448cff00000000000000610200",
+    "0x07bf5255baaf6d64cf7e9d77caa1fba62efc211aa5ff00000000000000610200",
+    "0xcd600888ad376baf90955d9c853c1ff372a5296996ff00000000000000610200",
+    "0x7a904a6000ef4130cd4cd8748e2a32f28b920e55faff00000000000000610200",
+    "0xac1eab246dbe2d67e8fbb7ea8431c0b1015d4b7cc0ff00000000000000610200",
+    "0xd42a50f803ff4c9cb56c6e86fa30f30eefaba85e05ff00000000000000610200",
+    "0x2cc74cc7a0691201b86078c226a62e2554661246c8ff00000000000000610200",
+    "0xc9f2a5066048a271c01e26f0ab89109b54fb99c064ff00000000000000610200",
+    "0x6bce1184e861421b2222bc4e9f2ae279950ab6e57dff00000000000000610200",
+    "0xd97f9b8acc15d6a919164ca051585e78e03b7ae0b8ff00000000000000610200",
+    "0x41260a2a6b5873df6bbdf769ea1a44875ebeea808bff00000000000000610200",
+    "0xd734cc250e9a5c172dbec192ea87df31bcff1b314aff00000000000000610200",
+    "0xa0d258a6c527262af04a49601c30efde06902a6dd1ff00000000000000610200",
+    "0x180d16538b933fff2967f12924e2c098f1ddfe9db2ff00000000000000610200",
+    "0x054ed034406397ce5dbdeeb09c084f913dba1b0ca8ff00000000000000610200",
+    "0x352bf5210c2c5ef4eb5075d2c5b8cd64e3f33816e9ff00000000000000610200",
+    "0x4c79b964b1e17217701a345a48eb7607ec051110a5ff00000000000000610200",
+    "0xf505577f89df194bdb452f2ffe4976ee981357c4a9ff00000000000000610200",
+    "0x37ff5ef340cd4eaa7795a96e6e087f9b2c360b3e78ff00000000000000610200",
+    "0xc40e73ea85a015b53b2ce51b83458750ae6ef7b934ff00000000000000610200",
+    "0xfd42a038598e7e2ff5d407efe661d33a682e5837c3ff00000000000000610200",
+    "0x385acc629bf0bf59121e8cdde8c2aa4e969690c0daff00000000000000610200",
+    "0xdf0f4f23601ef49eb136dbf2a606f643bfb2aedaf9ff00000000000000610200",
+    "0xc80db839687c2dcc5c19f7fd318a1692329a7aa4d9ff00000000000000610200",
+    "0x867d6aceaa73cc7529b65c8825e00cdd5119b6c5f4ff00000000000000610200",
+    "0x59de275b4095b422c24e2788a7ed746528785d51e2ff00000000000000610200",
+    "0x2f91c95e3d101ae15202fabc30bd0b91677c9fd502ff00000000000000610200",
+    "0xfa0df3fd6dfc1098ab3f86e696847d3ce3e3c286f8ff00000000000000610200",
+    "0x0c53a7d37652ccaaf6ae3be685c225e8576d3feac9ff00000000000000610200",
+    "0xd05941dd1889fd3b788d451dd213d03ad7c7abed4fff00000000000000610200",
+    "0x8e2b0d27958b3f529b6ead9f6d3416fe0320246fceff00000000000000610200",
+    "0xde54e47e8a7c52b0da03e40c2e0245639801b71e18ff00000000000000610200",
+    "0x07c6ee75b81483588662d1066aacbc1aa4a24f0a72ff00000000000000610200",
+    "0x121b5c9b1be0e1ce2d6c016cee928aaf8f2bfc215dff00000000000000610200",
+    "0x043cdc20f33afe772bb2d977925f8567120c503058ff00000000000000610200",
+    "0x4470e2087853ca05a7789a8d53d1ce62c856d3781fff00000000000000610200",
+    "0xee44429b0b57270b1497b07dba55db045d566c420aff00000000000000610200",
+    "0x641557fb73883de98227fc4e6a78bebe367e9849c0ff00000000000000610200",
+    "0x608b05ba3e53e309b6a1d3987a4efe29bb819032bcff00000000000000610200",
+    "0x2da76f4ef29b188c6bb8b5a8b6d223b24bd6e4a4caff00000000000000610200",
+    "0x8bc9df96d68cece6aafa9cf2453edf1074a0a70f94ff00000000000000610200",
+    "0xe7834c48d1a39a9fca77a92f735d4d2629006fe52eff00000000000000610200"
+   ],
+   "opened": {
+    "units": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     2,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "accepted": [
+     true,
+     true,
+     true
+    ],
+    "deniedByAccessList": 3
+   }
+  }
+ ],
+ "payouts": {
+  "paid-1": {
+   "amount": "9600000000"
+  },
+  "paid-2": {
+   "amount": "9600000000"
+  },
+  "paid-3": {
+   "amount": "9600000000",
+   "finalizedBySomebodyElse": true,
+   "hash": "0x81f827ac804cf4e012d8f8b9b28cc2a98b70dfae74aef88158aca4bcd55fefed"
+  },
+  "refund-0": {
+   "amount": "28800000000",
+   "finalizedBySomebodyElse": true,
+   "hash": "0xabf479cf0c6e9c10574f428f90a1e478695b3f574534755e2122defff467244e"
+  }
+ },
+ "totalFee": "0.0131601337",
+ "transactions": [
+  {
+   "key": "gas-0",
+   "title": "Gas for the clinic",
+   "from": "Sponsor",
+   "hash": "0x9ee87bdc63be3c7776297a1734b0913cae35c228b35cfc23959a6a0ceb27e9a8",
+   "block": 150652500,
+   "gas": 21000,
+   "feeWei": "2100000000000",
+   "calldataBytes": 0,
+   "events": [],
+   "zamaEvents": 0
+  },
+  {
+   "key": "gas-1",
+   "title": "Gas for the food bank",
+   "from": "Sponsor",
+   "hash": "0x89c7ddd01c41197f6ed11552c80930e37663a2e2efdacb9abc9a40a1161af628",
+   "block": 150652517,
+   "gas": 21000,
+   "feeWei": "2100000000000",
+   "calldataBytes": 0,
+   "events": [],
+   "zamaEvents": 0
+  },
+  {
+   "key": "gas-2",
+   "title": "Gas for the refugee project",
+   "from": "Sponsor",
+   "hash": "0x1f0cc077cb6b853465b8282ebb0b11d140100b9cc038921539bab22697664a95",
+   "block": 150652532,
+   "gas": 21000,
+   "feeWei": "2100000000000",
+   "calldataBytes": 0,
+   "events": [],
+   "zamaEvents": 0
+  },
+  {
+   "key": "vault",
+   "title": "Deploy vault",
+   "from": "Sponsor",
+   "hash": "0x8d628c83fd6a202c4d23c5aa8cf81b3bfe99a61ad672b8d368974696a508b450",
+   "block": 150652549,
+   "gas": 1338940,
+   "feeWei": "133894000000000",
+   "calldataBytes": 7519,
+   "events": [],
+   "zamaEvents": 0
+  },
+  {
+   "key": "cup",
+   "title": "Deploy season",
+   "from": "Sponsor",
+   "hash": "0x1539e4a6141d2115074cb6da8fbc883d4c164ef8a5a6360118ec33396869f177",
+   "block": 150652667,
+   "gas": 2888216,
+   "feeWei": "288821600000000",
+   "calldataBytes": 18083,
+   "events": [],
+   "zamaEvents": 0
+  },
+  {
+   "key": "season",
+   "title": "Tie vault to season",
+   "from": "Sponsor",
+   "hash": "0xcdb7f69a62e00cc6b3074585b01da30dbe7be3bc279e783567adc040a8559199",
+   "block": 150652783,
+   "gas": 47376,
+   "feeWei": "4737600000000",
+   "calldataBytes": 36,
+   "events": [],
+   "zamaEvents": 0
+  },
+  {
+   "key": "mint-float",
+   "title": "Mint test dollars for the float",
+   "from": "Sponsor",
+   "hash": "0x4910a5707278bd935e86ff887b944af14d691d7784b390e951b9b90d7e1aa29a",
+   "block": 150652901,
+   "gas": 52587,
+   "feeWei": "5258700000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "approve-float",
+   "title": "Approve float",
+   "from": "Sponsor",
+   "hash": "0xfafbfefcc0c99e06cc86e03fd2e914f1c62a8633d886d0453f3dc657b2bedb34",
+   "block": 150652919,
+   "gas": 46904,
+   "feeWei": "4690400000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "float",
+   "title": "Pay float",
+   "from": "Sponsor",
+   "hash": "0xd635489785925214c0a2d99cd321a7cd0b8a638057971c89b4e1f98656ec3641",
+   "block": 150653035,
+   "gas": 69096,
+   "feeWei": "6909600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "FloatPaid",
+     "args": {
+      "amount": 28800000000
+     }
+    }
+   ],
+   "zamaEvents": 1
+  },
+  {
+   "key": "mint-0",
+   "title": "Clinic: mint test dollars",
+   "from": "Clinic",
+   "hash": "0xbc8f55531f0117163c1b515ecd597e9d97ac56cb93d947cf6463f5765c109481",
+   "block": 150653152,
+   "gas": 52587,
+   "feeWei": "5258700000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "approve-0",
+   "title": "Clinic: approve",
+   "from": "Clinic",
+   "hash": "0x71b5b8750e9b62ca7203eee7370a1243b4bfad7b97bec581f89774b25f4dfbc8",
+   "block": 150653167,
+   "gas": 46904,
+   "feeWei": "4690400000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "join-0",
+   "title": "Clinic: join",
+   "from": "Clinic",
+   "hash": "0x5b3cb58aee9ca1d9c0a7fceb76610f8e6eb78e36579ebfeacce4e713fbc5389e",
+   "block": 150653183,
+   "gas": 89426,
+   "feeWei": "8942600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "Joined",
+     "args": {
+      "charity": "Clinic"
+     }
+    }
+   ],
+   "zamaEvents": 1
+  },
+  {
+   "key": "mint-1",
+   "title": "Food bank: mint test dollars",
+   "from": "Food bank",
+   "hash": "0x61bcb9eb77b9cd7728b7bd79359dd35fd6c154b75633f86116a0c858bb09b4ac",
+   "block": 150653199,
+   "gas": 52587,
+   "feeWei": "5258700000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "approve-1",
+   "title": "Food bank: approve",
+   "from": "Food bank",
+   "hash": "0x0b1490f4e75714e94e6ef9266270725679aacb5b8f99c6fcd0df78e1cf8e50b8",
+   "block": 150653214,
+   "gas": 46904,
+   "feeWei": "4690400000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "join-1",
+   "title": "Food bank: join",
+   "from": "Food bank",
+   "hash": "0xc9e91de748c5e39fc8fd04e3f004427ef0fc705434483cea1d165ef9ec1a771e",
+   "block": 150653229,
+   "gas": 72326,
+   "feeWei": "7232600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "Joined",
+     "args": {
+      "charity": "Food bank"
+     }
+    }
+   ],
+   "zamaEvents": 1
+  },
+  {
+   "key": "mint-2",
+   "title": "Refugee project: mint test dollars",
+   "from": "Refugee project",
+   "hash": "0xf5d76ea1f93f0204017464693dcf7a2bada0b3e3a48e89761751c607df13e0e1",
+   "block": 150653244,
+   "gas": 52587,
+   "feeWei": "5258700000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "approve-2",
+   "title": "Refugee project: approve",
+   "from": "Refugee project",
+   "hash": "0x04299af831899b2eee7efa72b55d301f37e5b995db25245dc1ffdca7620fb9e4",
+   "block": 150653260,
+   "gas": 46904,
+   "feeWei": "4690400000000",
+   "calldataBytes": 68,
+   "events": [],
+   "zamaEvents": 1
+  },
+  {
+   "key": "join-2",
+   "title": "Refugee project: join",
+   "from": "Refugee project",
+   "hash": "0x60fbd1f5d1b33dee90bf971323e0b8e58f10e1ad99e75a2a92624896510e72b6",
+   "block": 150653276,
+   "gas": 72326,
+   "feeWei": "7232600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "Joined",
+     "args": {
+      "charity": "Refugee project"
+     }
+    }
+   ],
+   "zamaEvents": 1
+  },
+  {
+   "key": "list-1-0",
+   "title": "Round 1: clinic sends its list",
+   "from": "Clinic",
+   "hash": "0x1a622e9d36284392172c3e22bb5ffd1dbeaaeb05c50a84dd32146651ea7a49d8",
+   "block": 150653348,
+   "gas": 10798309,
+   "feeWei": "1079830900000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Clinic",
+      "round": 1
+     }
+    }
+   ],
+   "zamaEvents": 324
+  },
+  {
+   "key": "list-1-1",
+   "title": "Round 1: food bank sends its list",
+   "from": "Food bank",
+   "hash": "0x65c9bbc94c7aaf6d1a1c39c639ee08aff8de8f14718f7dd215d7075575409078",
+   "block": 150653364,
+   "gas": 10798249,
+   "feeWei": "1079824900000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Food bank",
+      "round": 1
+     }
+    }
+   ],
+   "zamaEvents": 324
+  },
+  {
+   "key": "list-1-2",
+   "title": "Round 1: refugee project sends its list",
+   "from": "Refugee project",
+   "hash": "0x88ba51a629fc7fc4626c9ee4715415917ac3e5ca3c9072c13673f5e22670814a",
+   "block": 150653380,
+   "gas": 10798249,
+   "feeWei": "1079824900000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Refugee project",
+      "round": 1
+     }
+    }
+   ],
+   "zamaEvents": 324
+  },
+  {
+   "key": "open",
+   "title": "Open season",
+   "from": "Sponsor",
+   "hash": "0x0f73fdda72a6e65a7b3a22853b00c0e10e24ea5ae011c7e7d405f99d762ccc2f",
+   "block": 150653399,
+   "gas": 736575,
+   "feeWei": "73657500000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "Opened",
+     "args": {
+      "firstCloseAt": 1798255303
+     }
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "Vault",
+      "amount": "0x71848d9f01383feb46ecfd8cd045fdcbd4bc10952fff00000000000000610500"
+     }
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "Evencup",
+      "amount": "0x96e6c409622f0436bf00e8f814c77fb286c9aaeb55ff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 32
+  },
+  {
+   "key": "close-1",
+   "title": "Round 1: close",
+   "from": "Sponsor",
+   "hash": "0xe0932700900288cc0806500525f3fdecdc21df89d1464912f4d9c46d35048c74",
+   "block": 150654078,
+   "gas": 11808699,
+   "feeWei": "1180869900000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "RoundClosed",
+     "args": {
+      "round": 1
+     }
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Evencup",
+      "to": "Vault",
+      "amount": "0x78ec00f84b18d15f8d53b78828f7ccfc58b7136926ff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 464
+  },
+  {
+   "key": "withdraw-1",
+   "title": "Round 1: withdraw",
+   "from": "Sponsor",
+   "hash": "0x69ddf4bf9a87df0fdc5d80899800258ff0cda8f2af2c9e32c5c20622f97725a2",
+   "block": 150654096,
+   "gas": 453956,
+   "feeWei": "45395600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Vault",
+      "to": "0x0000000000000000000000000000000000000000",
+      "amount": "0x7ab0643601f589e38411d110fe6e3787b997c3ca77ff00000000000000610500"
+     }
+    },
+    {
+     "name": "UnwrapRequested",
+     "args": {
+      "receiver": "Operator",
+      "unwrapRequestId": "0x7ab0643601f589e38411d110fe6e3787b997c3ca77ff00000000000000610500",
+      "amount": "0x7ab0643601f589e38411d110fe6e3787b997c3ca77ff00000000000000610500"
+     }
+    },
+    {
+     "name": "Withdrawn",
+     "args": {
+      "round": 1,
+      "requestId": "0x7ab0643601f589e38411d110fe6e3787b997c3ca77ff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 13
+  },
+  {
+   "key": "paid-1",
+   "title": "Round 1: pay the operator",
+   "from": "Sponsor",
+   "hash": "0x75580be1a1f3c512d0268d2f51956c9d9583492ea3e6fac432ae7aaf16bd2afd",
+   "block": 150654129,
+   "gas": 417606,
+   "feeWei": "41760600000000",
+   "calldataBytes": 644,
+   "events": [],
+   "zamaEvents": 3
+  },
+  {
+   "key": "list-2-0",
+   "title": "Round 2: clinic sends its list",
+   "from": "Clinic",
+   "hash": "0xe4b59749fc4df9714f24cb8d198f4d03b115bb6395dbd41ec47035c1f53ba6f1",
+   "block": 150663221,
+   "gas": 9158097,
+   "feeWei": "915809700000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Clinic",
+      "round": 2
+     }
+    }
+   ],
+   "zamaEvents": 260
+  },
+  {
+   "key": "list-2-1",
+   "title": "Round 2: food bank sends its list",
+   "from": "Food bank",
+   "hash": "0xaf3103f2b5a75abebb5451d0bfa40487696bfd29417bee80e05f4e195238d402",
+   "block": 150663237,
+   "gas": 9157917,
+   "feeWei": "915791700000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Food bank",
+      "round": 2
+     }
+    }
+   ],
+   "zamaEvents": 260
+  },
+  {
+   "key": "list-2-2",
+   "title": "Round 2: refugee project sends its list",
+   "from": "Refugee project",
+   "hash": "0xfcd58da60fac929be5811767b1d403026a3668feb3f47213a67fbacbaa9e0c23",
+   "block": 150663253,
+   "gas": 9158061,
+   "feeWei": "915806100000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Refugee project",
+      "round": 2
+     }
+    }
+   ],
+   "zamaEvents": 260
+  },
+  {
+   "key": "close-2",
+   "title": "Round 2: close",
+   "from": "Sponsor",
+   "hash": "0xc22746fbe6fa90dfcb92fcfd4a1c58600b381c3d218f77e9d9f83126948b2509",
+   "block": 150663269,
+   "gas": 11808699,
+   "feeWei": "1180869900000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "RoundClosed",
+     "args": {
+      "round": 2
+     }
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Evencup",
+      "to": "Vault",
+      "amount": "0x0a2e3ea3380ef5a5e6430a12e4a68f8957e4d9729eff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 464
+  },
+  {
+   "key": "withdraw-2",
+   "title": "Round 2: withdraw",
+   "from": "Sponsor",
+   "hash": "0xd8982a48425bd7673d378360157f718cc459a529d6eaedbf93e9faa9cfd145e7",
+   "block": 150663287,
+   "gas": 453956,
+   "feeWei": "45395600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Vault",
+      "to": "0x0000000000000000000000000000000000000000",
+      "amount": "0xdcdaaa5ce96721754ea7b954babe0b1bedc077456bff00000000000000610500"
+     }
+    },
+    {
+     "name": "UnwrapRequested",
+     "args": {
+      "receiver": "Operator",
+      "unwrapRequestId": "0xdcdaaa5ce96721754ea7b954babe0b1bedc077456bff00000000000000610500",
+      "amount": "0xdcdaaa5ce96721754ea7b954babe0b1bedc077456bff00000000000000610500"
+     }
+    },
+    {
+     "name": "Withdrawn",
+     "args": {
+      "round": 2,
+      "requestId": "0xdcdaaa5ce96721754ea7b954babe0b1bedc077456bff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 13
+  },
+  {
+   "key": "paid-2",
+   "title": "Round 2: pay the operator",
+   "from": "Sponsor",
+   "hash": "0x6b6bfe4ec0af21ddacf0bb89f5c40f054cfb767391094dfe3eb0712603f3c6e7",
+   "block": 150663331,
+   "gas": 400494,
+   "feeWei": "40049400000000",
+   "calldataBytes": 644,
+   "events": [],
+   "zamaEvents": 3
+  },
+  {
+   "key": "list-3-0",
+   "title": "Round 3: clinic sends its list",
+   "from": "Clinic",
+   "hash": "0x69c1c1ec59f0ae56d3b3bd5543f809494cade508191bda59fdbc5b4f194f3b21",
+   "block": 150663686,
+   "gas": 9158049,
+   "feeWei": "915804900000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Clinic",
+      "round": 3
+     }
+    }
+   ],
+   "zamaEvents": 260
+  },
+  {
+   "key": "list-3-1",
+   "title": "Round 3: food bank sends its list",
+   "from": "Food bank",
+   "hash": "0xba6856b79cacfc5dd13fea7f095b92cfe056b44acbeaed5db3cd9b139b9a86d7",
+   "block": 150663703,
+   "gas": 9158061,
+   "feeWei": "915806100000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Food bank",
+      "round": 3
+     }
+    }
+   ],
+   "zamaEvents": 260
+  },
+  {
+   "key": "list-3-2",
+   "title": "Round 3: refugee project sends its list",
+   "from": "Refugee project",
+   "hash": "0xdeac0762694460bdb848a091570f7e176a46ad925380cb8613665591f381b6e8",
+   "block": 150663720,
+   "gas": 9158097,
+   "feeWei": "915809700000000",
+   "calldataBytes": 4452,
+   "events": [
+    {
+     "name": "ListReceived",
+     "args": {
+      "charity": "Refugee project",
+      "round": 3
+     }
+    }
+   ],
+   "zamaEvents": 260
+  },
+  {
+   "key": "close-3",
+   "title": "Round 3: close",
+   "from": "Sponsor",
+   "hash": "0x62161390c935f7c658ec1193824b5d80529f6aa59538aefc8f85ed98c6a7f376",
+   "block": 150663950,
+   "gas": 11808923,
+   "feeWei": "1180892300000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "RoundClosed",
+     "args": {
+      "round": 3
+     }
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Evencup",
+      "to": "Vault",
+      "amount": "0xbaa6b2a40cffdbcd55d944c270350a11c456c64befff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 464
+  },
+  {
+   "key": "withdraw-3",
+   "title": "Round 3: withdraw",
+   "from": "Sponsor",
+   "hash": "0x58f988776c9131df8df784b81a26b4cbfcf9990e8c21130661162cec1afa63cc",
+   "block": 150663967,
+   "gas": 453956,
+   "feeWei": "45395600000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Vault",
+      "to": "0x0000000000000000000000000000000000000000",
+      "amount": "0x6c467ebad3695ec9a78bd0c2f9dec511bfc5a35c86ff00000000000000610500"
+     }
+    },
+    {
+     "name": "UnwrapRequested",
+     "args": {
+      "receiver": "Operator",
+      "unwrapRequestId": "0x6c467ebad3695ec9a78bd0c2f9dec511bfc5a35c86ff00000000000000610500",
+      "amount": "0x6c467ebad3695ec9a78bd0c2f9dec511bfc5a35c86ff00000000000000610500"
+     }
+    },
+    {
+     "name": "Withdrawn",
+     "args": {
+      "round": 3,
+      "requestId": "0x6c467ebad3695ec9a78bd0c2f9dec511bfc5a35c86ff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 13
+  },
+  {
+   "key": "paid-3 (failed 18)",
+   "title": "Round 3: pay the operator",
+   "from": "Sponsor",
+   "hash": "0xe3f2c6476006dd248dc0ca835d4268f2f602e11b3a5095dac58c250f76882556",
+   "block": 150663998,
+   "gas": 45003,
+   "feeWei": "4500300000000",
+   "failed": true,
+   "calldataBytes": 644
+  },
+  {
+   "key": "settle",
+   "title": "Settle",
+   "from": "Sponsor",
+   "hash": "0xe4bb8fc4479f36a06569847c4885d61ca9d47caf58e39a9f1b753c1e5bdf4231",
+   "block": 150664305,
+   "gas": 786672,
+   "feeWei": "78667200000000",
+   "calldataBytes": 4,
+   "events": [
+    {
+     "name": "Settled",
+     "args": {}
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Evencup",
+      "to": "Vault",
+      "amount": "0x26957df723e4898a3d27f8d93affefeade42772918ff00000000000000610500"
+     }
+    },
+    {
+     "name": "ConfidentialTransfer",
+     "args": {
+      "from": "Vault",
+      "to": "0x0000000000000000000000000000000000000000",
+      "amount": "0x067c62b2964c76f6295242d340fa7bb39c2b135999ff00000000000000610500"
+     }
+    },
+    {
+     "name": "UnwrapRequested",
+     "args": {
+      "receiver": "Sponsor",
+      "unwrapRequestId": "0x067c62b2964c76f6295242d340fa7bb39c2b135999ff00000000000000610500",
+      "amount": "0x067c62b2964c76f6295242d340fa7bb39c2b135999ff00000000000000610500"
+     }
+    },
+    {
+     "name": "Refunded",
+     "args": {
+      "to": "Sponsor",
+      "amount": 28800000000,
+      "requestId": "0x067c62b2964c76f6295242d340fa7bb39c2b135999ff00000000000000610500"
+     }
+    }
+   ],
+   "zamaEvents": 26
+  },
+  {
+   "key": "refund-0 (failed 20)",
+   "title": "Refund 1",
+   "from": "Sponsor",
+   "hash": "0x1aa89bb8ee221b10c354856f032973ccb86f38b142b61b747be8f123ebf5447a",
+   "block": 150664337,
+   "gas": 45039,
+   "feeWei": "4503900000000",
+   "failed": true,
+   "calldataBytes": 644
+  }
+ ]
+}

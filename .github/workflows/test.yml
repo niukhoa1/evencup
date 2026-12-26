@@ -36,6 +36,22 @@ jobs:
       - run: npm ci --legacy-peer-deps --ignore-scripts
       - run: forge test --match-contract "^${{ matrix.suite }}$" -vv
 
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: measure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: measure/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 15

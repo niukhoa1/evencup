@@ -13,6 +13,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { createInterface } from "node:readline/promises";
 import { NotEntitledError } from "@zama-fhe/sdk";
+import { openAll } from "./opening.ts";
 import {
   concat, createPublicClient, createTestClient, encodeDeployData, encodeFunctionData, formatEther, getAddress, http, keccak256, parseAbi, toHex,
   type Address, type Hex, type LocalAccount,
@@ -196,8 +197,8 @@ async function open(what: string, who: LocalAccount, cup: Address, handles: Hex[
   if (!(await Promise.all(handles.map((h) => mayOpen(h, who.address)))).every(Boolean)) throw new Error(`${what}: the access list does not allow it`);
   if (rehearse) return known;
   const sdk = await sdkOf(who);
-  const values = await retry(what, 30, 10, () => sdk.decryption.decryptValues(handles.map((encryptedValue) => ({ encryptedValue, contractAddress: cup })) as any), never);
-  return handles.map((h) => { const v = (values as any)[h]; return typeof v === "boolean" ? v : Number(v); });
+  const values = await openAll((asked) => retry(what, 30, 10, () => sdk.decryption.decryptValues(asked as any), never) as any, handles, cup);
+  return values.map((v) => (typeof v === "boolean" ? v : Number(v)));
 }
 
 /** Tries to open a value as somebody who may not. The access list on the chain says no, and Zama's SDK reads it and
@@ -236,7 +237,9 @@ async function cashOut(key: string, title: string, request: Hex, amount: bigint,
   } catch (e) {
     if (state.txs[key] || !(await isDone())) throw e;
     // Old logs are not kept for long by public nodes, so the link to the stranger's transaction may be missing.
-    const [log] = await pub.getLogs({ address: CUSDC, event: token[2], args: { unwrapRequestId: request }, fromBlock: BigInt(since), toBlock: BigInt(since) + 5000n }).catch(() => []);
+    // A range that ends after the newest block is refused.
+    const head = await pub.getBlockNumber(), last = BigInt(since) + 5000n;
+    const [log] = await pub.getLogs({ address: CUSDC, event: token[2], args: { unwrapRequestId: request }, fromBlock: BigInt(since), toBlock: head < last ? head : last }).catch(() => []);
     if (log && log.args.cleartextAmount !== amount) throw new Error(`${title}: ${log.args.cleartextAmount} was paid, expected ${amount}`);
     paid = { ...paid, finalizedBySomebodyElse: true, hash: log?.transactionHash };
     say(`${title}: somebody else handed in the signatures first, the money was paid${log ? ` (${log.transactionHash})` : ""}`);

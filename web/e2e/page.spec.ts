@@ -130,6 +130,16 @@ test("with reduced motion everything opens at once", async ({ page }) => {
   expect(delays).toEqual([]);
 });
 
+test("the public season lists its transactions", async ({ page }) => {
+  await page.goto("/#live");
+  await page.getByText(/^All \d+ transactions$/).click();
+  const links = page.locator("#live ol a");
+  await expect(links.first()).toBeVisible();
+  for (const href of await links.evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href))) expect(href).toMatch(/^https:\/\/testnet\.bscscan\.com\/tx\/0x[0-9a-f]{64}$/);
+  await accessible(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test("the cup stops at its line", async ({ page }) => {
   await page.goto("/");
   const slip = page.locator(".paper__sum");

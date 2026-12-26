@@ -125,6 +125,35 @@ npm run build
 npm run e2e      # accessibility, keyboard, four screen sizes, no outside requests
 ```
 
+## One season on the public testnet
+
+On 26 December 2026 a whole season ran on BNB Smart Chain testnet: 39 transactions for 0.0132 tBNB in fees. All five wallets were ours and the families are invented. A round could be closed after five minutes instead of a month. The second one took 69 minutes, because the script got stuck and we had to change it (see the last point).
+
+| Round | Withdrawn, public | Opened by the operator | Charities that opened "accepted" | Charities refused when they tried to open an amount |
+|---|---|---|---|---|
+| 1 | [9,600](https://testnet.bscscan.com/tx/0x75580be1a1f3c512d0268d2f51956c9d9583492ea3e6fac432ae7aaf16bd2afd) | 5,900 for 48 families | 3 of 3 | 3 of 3 |
+| 2 | [9,600](https://testnet.bscscan.com/tx/0x6b6bfe4ec0af21ddacf0bb89f5c40f054cfb767391094dfe3eb0712603f3c6e7) | 5,100 for 46 families | 3 of 3 | 3 of 3 |
+| 3 | [9,600](https://testnet.bscscan.com/tx/0x81f827ac804cf4e012d8f8b9b28cc2a98b70dfae74aef88158aca4bcd55fefed) | 5,800 for 48 families | 3 of 3 | 3 of 3 |
+
+- Season contract: [`0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19`](https://testnet.bscscan.com/address/0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19). Payout vault: [`0x9b8047a9f4c975ff8477ed27e55aa57f126d5246`](https://testnet.bscscan.com/address/0x9b8047a9f4c975ff8477ed27e55aa57f126d5246).
+- The operator opened all 64 amounts of each round through Zama, and they match what the published lists add up to. We publish these totals only because the families are invented. A real season must never do that: they give the overlap away.
+- A charity that tries to open an amount is refused by the access list on the chain. Zama's SDK reads that list and stops there, so the key holders were not asked.
+- Anyone may hand in the key holders' signatures for a payment. 2 times a stranger's program was faster ([1](https://testnet.bscscan.com/tx/0x81f827ac804cf4e012d8f8b9b28cc2a98b70dfae74aef88158aca4bcd55fefed), [2](https://testnet.bscscan.com/tx/0xabf479cf0c6e9c10574f428f90a1e478695b3f574534755e2122defff467244e)), so our own transaction failed. The money still went to the right place.
+- After the season the sponsor got its 28,800 back. All 57,600 test dollars that went in came out again: this refund and three withdrawals of 9,600. The money ends at the operator; paying families happens off chain and was not part of this run.
+- Zama's key holders take [at most 50 values in one request by default](https://docs.zama.org/protocol/changelog). Our request for 64 got no answer and no error, so [`opening.ts`](measure/opening.ts) asks for 16 at a time.
+
+The full record is in [`live-season.json`](measure/live-season.json). [`check.ts`](measure/check.ts) compares it with the public chain and needs no key: every transaction, the deployed code and its settings, the payments, and who may open each value. It cannot repeat the opening itself, because only the owners can. What they saw is our statement; the check shows that it follows from the published lists.
+
+```sh
+git submodule update --init
+cd contracts
+npm ci --legacy-peer-deps --ignore-scripts
+forge build
+cd ../measure
+npm ci
+npm run check    # needs Node.js 24
+```
+
 ## Measured on a fork of BSC testnet
 
 [`measure/season.ts`](measure/season.ts) runs one round on a local copy of BSC testnet, with Zama's deployed contracts and real input proofs signed by the testnet relayer. Nothing is sent to the public chain.
@@ -142,7 +171,7 @@ Measured on 25 December 2026 ([`results.json`](measure/results.json)). BNB Smart
 - Both runs emit the same events in the same order.
 - The largest season the contract accepts with 64 cards has five charities. Closing it takes 14,743,433 gas.
 - Encrypting a list took 8 to 28 seconds on a busy desktop computer.
-- Private values cannot be opened on a fork, because Zama's key holders do not see it. That part still has to be shown on the public testnet.
+- Private values cannot be opened on a fork, because Zama's key holders do not see it. The season on the public testnet shows that part.
 
 To repeat it, build the contracts first, then run this in `measure`:
 
@@ -153,6 +182,8 @@ npm run season   # in another; needs Node.js 24
 ```
 
 `npm run record` in the same folder records the three months for the site. Every run draws new families and answers. Afterwards, `npm run data` in `web` updates the page.
+
+`npm run rehearse` plays the public season on the fork, without opening private values. [`live.ts`](measure/live.ts) is the script that ran it on the public testnet.
 
 ## Licence
 

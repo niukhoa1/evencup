@@ -340,6 +340,19 @@ th { font-weight: 500; }
 .paper__foot { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- who can open what ---------- */
+.hero__say { display: grid; gap: var(--space-xs); }
+.live { margin-top: var(--section-gap-l); }
+.live a { overflow-wrap: anywhere; }
+.live__table { width: 100%; margin-top: var(--space-2xl); border-collapse: collapse; }
+.live__table th, .live__table td { text-align: left; font-weight: 400; }
+.live__table thead th { height: 48px; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.live__table tbody th, .live__table tbody td { height: 104px; padding: var(--space-sm) var(--space-lg) var(--space-sm) 0; border-top: 1px solid var(--color-rule-2); }
+.live__table tbody th { width: 12%; white-space: nowrap; font: 500 var(--text-lg)/1.3 var(--font-display); }
+.live__cell { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 var(--space-md); align-items: center; }
+.live__cell .cup { width: 44px; grid-row: 1 / span 2; } .live__cell strong { font-weight: 500; } .live__cell span { color: var(--color-ink-2); }
+.live__where { display: grid; align-items: baseline; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2xs) var(--space-lg); margin: var(--space-xl) 0 0; } .live__where dd { margin: 0; } .live__where a { display: inline-block; padding-block: var(--space-2xs); }
+.live .caption { margin-top: var(--space-md); }
+.live .ways li { display: list-item; }
 .open { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-paper-2); }
 .open__head { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-md) var(--gap-columns); align-items: end; }
 .rights { width: 100%; margin-top: var(--space-2xl); border-collapse: collapse; }
@@ -398,6 +411,9 @@ th { font-weight: 500; }
 @media (max-width: 40rem) {
   .paper { padding: var(--space-lg) var(--space-md); }
   .slip__cup .cup, .spouts { width: 160px; } .side__end { display: grid; } .slip__cup p { min-height: 0; }
+  .live__table thead { display: none; } .live__table tbody tr { display: grid; gap: var(--space-md); padding-block: var(--space-md); border-top: 1px solid var(--color-rule-2); }
+  .live__table tbody th, .live__table tbody td { width: auto; height: auto; padding: 0; border: 0; } .live__table tbody td::before { content: attr(data-who); display: block; margin-bottom: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+  .live__where { grid-template-columns: minmax(0, 1fr); gap: 0; } .live__where dd { margin-bottom: var(--space-sm); }
   .rights tbody td::before { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--color-muted); } .rights tbody td:nth-child(2)::before { content: "Can open"; } .rights tbody td:nth-child(3)::before { content: "Cannot open"; }
   .rights thead { display: none; } .rights tbody tr { display: grid; padding-block: var(--space-md); border-top: 1px solid var(--color-rule-2); }
   .rights tbody th, .rights tbody td { width: auto; height: auto; padding: var(--space-2xs) 0; border: 0; }
@@ -407,7 +423,7 @@ th { font-weight: 500; }
 /* ---------- below the first screens ----------
    These sections are laid out when they come near. Opening the page then lays out about half as many elements.
    The heights are estimates that only the scroll bar uses until then. */
-.month, .family, .rules, .broken, .open, .limits, .run { content-visibility: auto; contain-intrinsic-height: auto 900px; }
-@media (max-width: 40rem) { .month, .family, .rules, .broken, .open, .limits, .run { contain-intrinsic-height: auto 1300px; } }
+.month, .family, .rules, .broken, .live, .open, .limits, .run { content-visibility: auto; contain-intrinsic-height: auto 900px; }
+@media (max-width: 40rem) { .month, .family, .rules, .broken, .live, .open, .limits, .run { contain-intrinsic-height: auto 1300px; } }
 /* Once a link on the page has been followed, everything is laid out for real: jumping by estimates sometimes landed too low. */
-:root:has(:target) :is(.month, .family, .rules, .broken, .open, .limits, .run) { content-visibility: visible; }
+:root:has(:target) :is(.month, .family, .rules, .broken, .live, .open, .limits, .run) { content-visibility: visible; }
