@@ -22,7 +22,7 @@ It is for programme leads at charities that share clients but must not tell each
 
 A family goes to a food bank, a clinic for people with HIV and a refugee project. All three want to help with 100 this month. Together they think 200 is fair.
 
-To avoid paying 300, they usually show each other their lists. Now the food bank knows that this family goes to the clinic. For the family, that can be the secret.
+To avoid paying 300, they can show each other their lists. Then the food bank knows that this family goes to the clinic. For the family, that can be the secret.
 
 ## What Evencup does about it
 

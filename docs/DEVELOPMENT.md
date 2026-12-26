@@ -2,7 +2,7 @@
 
 Commands for every folder. Each block starts in the `evencup` folder.
 
-You need Git, [Node.js 24.2 or newer](https://nodejs.org) and [Foundry](https://getfoundry.sh); the tests on GitHub use Foundry 1.5.1. There is no configuration file to fill in and no key to create. One setting is optional: `BSC_TESTNET_RPC`, the address of another BSC testnet node for the scripts in `measure`, if the default one is slow. On Windows, use Git Bash or change `VAR=value command` to `$env:VAR = "value"; command` in PowerShell.
+You need Git, [Node.js 24.2 or newer](https://nodejs.org) and [Foundry](https://getfoundry.sh); the tests on GitHub use Foundry 1.5.1. There is no configuration file to fill in and no key to create. One setting is optional: `BSC_TESTNET_RPC`, the address of another BSC testnet node for `npm run check`. On Windows, use Git Bash or change `VAR=value command` to `$env:VAR = "value"; command` in PowerShell.
 
 ```sh
 git clone https://github.com/niukhoa1/evencup
