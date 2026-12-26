@@ -2,7 +2,7 @@ import live from "../data/live.json";
 import { Cup } from "../ui/cup.tsx";
 import { day, figure } from "../ui/format.ts";
 
-const EXPLORER = "https://testnet.bscscan.com";
+const EXPLORER = "https://testnet.bscscan.com", SOURCES = "https://repo.sourcify.dev/97";
 const Tx = ({ hash, children }: { hash: string; children: string }) => <a href={`${EXPLORER}/tx/${hash}`}>{children}</a>;
 const transactions: { title: string; hash: string; arrivedIn?: string }[] = live.transactions;
 
@@ -28,8 +28,8 @@ export function Live() {
       </table>
       <p className="caption">{day(live.date)}. We held all five wallets and invented the families. That is why we can show what the operator opened. A real season must never publish these totals, because they give the overlap away. The access list on the chain refuses the charities: Zama’s software reads it and stops there, so the key holders were not asked. A month could close after {live.minutes} minutes. The second took longer, because our script got stuck and we had to change it.</p>
       <dl className="live__where">
-        <dt>Season contract</dt><dd><a className="fig" href={`${EXPLORER}/address/${live.season}`}>{live.season}</a></dd>
-        <dt>Payout vault</dt><dd><a className="fig" href={`${EXPLORER}/address/${live.vault}`}>{live.vault}</a></dd>
+        <dt>Season contract</dt><dd><a className="fig" href={`${EXPLORER}/address/${live.season}`}>{live.season}</a> <a href={`${SOURCES}/${live.season}`}>Season’s verified source</a></dd>
+        <dt>Payout vault</dt><dd><a className="fig" href={`${EXPLORER}/address/${live.vault}`}>{live.vault}</a> <a href={`${SOURCES}/${live.vault}`}>Vault’s verified source</a></dd>
       </dl>
       <details className="ways">
         <summary>All {transactions.length} transactions</summary>
