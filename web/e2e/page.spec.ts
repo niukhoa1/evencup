@@ -160,7 +160,7 @@ for (const size of sizes) {
   });
 }
 
-for (const size of sizes.slice(1)) {
+for (const size of sizes) {
   test(`${size.width}: links on the page lead to the right place`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto("/");
@@ -171,8 +171,10 @@ for (const size of sizes.slice(1)) {
       await expect(title).toBeInViewport();
       await page.waitForTimeout(700);
       const top = await title.evaluate((e) => e.getBoundingClientRect().top);
-      expect(top).toBeGreaterThanOrEqual(0);
-      expect(top).toBeLessThan(size.height / 2);
+      expect(top, link).toBeGreaterThanOrEqual(0);
+      expect(top, link).toBeLessThan(size.height / 2);
+      // A jump by estimated heights is only wrong now and then, so also check that no section is still an estimate.
+      expect(await page.locator("main > section").evaluateAll((all) => all.filter((e) => getComputedStyle(e).contentVisibility !== "visible").map((e) => e.id))).toEqual([]);
     }
   });
 }

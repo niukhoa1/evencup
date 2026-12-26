@@ -409,3 +409,5 @@ th { font-weight: 500; }
    The heights are estimates that only the scroll bar uses until then. */
 .month, .family, .rules, .broken, .open, .limits, .run { content-visibility: auto; contain-intrinsic-height: auto 900px; }
 @media (max-width: 40rem) { .month, .family, .rules, .broken, .open, .limits, .run { contain-intrinsic-height: auto 1300px; } }
+/* Once a link on the page has been followed, everything is laid out for real: jumping by estimates sometimes landed too low. */
+:root:has(:target) :is(.month, .family, .rules, .broken, .open, .limits, .run) { content-visibility: visible; }
