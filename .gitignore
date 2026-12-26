@@ -12,3 +12,6 @@ dist/
 dist-server/
 test-results/
 playwright-report/
+measure/*-state.json
+measure/*-state.json.tmp
+measure/rehearsal-season.json

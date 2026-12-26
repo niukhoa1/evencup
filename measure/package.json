@@ -6,7 +6,10 @@
   "scripts": {
     "fork": "anvil --fork-url https://bsc-testnet-rpc.publicnode.com --port 8597 --chain-id 97 --silent",
     "season": "node season.ts",
-    "record": "node record.ts"
+    "record": "node record.ts",
+    "rehearse": "node live.ts --rehearse",
+    "live": "node live.ts",
+    "test": "node --test keystore.test.ts"
   },
   "dependencies": {
     "@zama-fhe/sdk": "3.10.0",
