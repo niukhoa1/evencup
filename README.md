@@ -2,6 +2,8 @@
 
 **Several charities top up the same family to a fair amount. None is told who else helped.**
 
+Try it: **[Can you tell who helped?](https://niukhoa1.github.io/evencup/#try)**
+
 > Testnet prototype with invented families. No charity has tested it, and it must not be used for real people.
 
 A food bank, an HIV support charity and a refugee project may all help the same family. They want the family to get a fair amount, not three times the amount. Today that usually means showing each other who has already been helped. For the family, being a client of one of them can be the secret.
