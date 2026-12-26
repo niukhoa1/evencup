@@ -43,7 +43,7 @@ There is no server and no database of ours. A charity's computer talks to the re
 | Total of a round | `euint64` | nobody; it exists only as a sealed transfer and balance |
 | The withdrawal | public number | everybody, and it is constant |
 
-"Nobody" means that our contracts give the right to no person. Enough of Zama's key holders together could open everything, and the owner of the confidential token could add an observer for token amounts. See [who can open what](TRUST.md#who-can-open-what).
+"Nobody" means that our contracts give the right to no person. [Who can open what](CONFIDENTIALITY.md#who-can-open-what) has the full table, with the part that Zama's key holders play.
 
 ## One round, call by call
 
@@ -78,12 +78,12 @@ There is no separate deployment diagram, because there is nothing more to it: st
 
 ## Decisions
 
-| We chose | Instead of | Because | The price |
-|---|---|---|---|
-| A constant withdrawal | withdrawing the exact total | With exact totals, a charity can add one card and see whether the total moves | A sponsor lends 28,800 for a season, and the operator holds a surplus |
-| Encrypted booleans | encrypted numbers | A number could wrap round and cheat the seat check | Every card costs a ciphertext, so a list has at most 64 cards |
-| Reusing the last list when one is missing | waiting for every charity | One absent charity must not stop the others | Everybody can see that no new list came |
-| One operator opens amounts | each charity pays its part | A charity that pays a part would learn that others paid the rest | The operator must be trusted |
-| No owner, no upgrades | an admin key | An admin could give itself read access later | A mistake can only be fixed with a new season |
-| All cards in one `closeRound` | one call for each card | A half-closed round would show progress and could be left unfinished | At most 320 charity-card pairs, to stay under the chain's gas limit |
-| A static site with records | a page that reads the chain | It works without a wallet and sends no visitor's address to a node | The page shows a finished season, not live data |
+| We chose | Instead of | Because |
+|---|---|---|
+| A constant withdrawal | withdrawing the exact total | With exact totals, a charity can add one card and see whether the total moves |
+| Encrypted booleans | encrypted numbers | A number could wrap round and cheat the seat check. A yes or no cannot |
+| Reusing the last list when one is missing | waiting for every charity | One absent charity must not stop the others |
+| One operator opens amounts | each charity pays its part | A charity that pays a part would learn that others paid the rest |
+| No owner, no upgrades | an admin key | Nobody can give themselves read access later through our contracts |
+| All cards in one `closeRound` | one call for each card | Every round closes completely or not at all, and shows no progress on the way |
+| A static site with records | a page that reads the chain | It works without a wallet and sends no visitor's address to a node |

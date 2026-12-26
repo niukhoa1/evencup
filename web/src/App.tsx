@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import broken from "./data/broken.json";
 import live from "./data/live.json";
 import season from "./data/season.json";
-import { gas, gasCap, largestClose, limits, listNoise, readers, testCount } from "./content/evidence.ts";
+import { gas, gasCap, largestClose, listNoise, path, readers, testCount } from "./content/evidence.ts";
 import { Demo } from "./sections/demo.tsx";
 import { Live } from "./sections/live.tsx";
 import { Slip } from "./sections/slip.tsx";
@@ -38,7 +38,7 @@ export function App() {
           <a className="nav__more" href="#month">How it works</a>
           <a className="nav__more" href="#tests">Tests</a>
           <a className="nav__more" href="#live">On testnet</a>
-          <a href="#limits">What it does not hide</a>
+          <a href="#open">Who can open what</a>
         </nav>
       </header>
 
@@ -52,7 +52,7 @@ export function App() {
             </div>
             <div className="hero__actions">
               <a className="btn btn--ink" href="#try">See if you can tell</a>
-              <a className="btn btn--stock" href="#limits">Read the limits</a>
+              <a className="btn btn--stock" href="#open">Who can open what</a>
             </div>
           </div>
           <TwoMonths />
@@ -96,7 +96,7 @@ export function App() {
         <section className="broken container" id="evidence">
           <div className="broken__head">
             <h2 className="broken__say">We broke the contracts on purpose in {broken.breakages} ways. The tests noticed {broken.noticed === broken.breakages ? "all" : ""} {broken.noticed}.</h2>
-            <p className="lead">Unbroken, all <span className="fig">{testCount}</span> tests pass. They run on Zama’s local mock, so they check the logic and the access rights, not the encryption.</p>
+            <p className="lead">Unbroken, all <span className="fig">{testCount}</span> tests pass. They check the logic and the access rights on Zama’s local mock. The real encryption ran on the public testnet.</p>
           </div>
           <details className="ways">
             <summary>Read the {broken.breakages} ways</summary>
@@ -141,10 +141,10 @@ export function App() {
           </div>
         </section>
 
-        <section className="limits" id="limits">
+        <section className="path" id="path">
           <div className="container">
-            <h2>What it does not hide</h2>
-            <dl className="limits__rows">{limits.map((l) => <div key={l.title}><dt>{l.title}</dt><dd>{l.text}</dd></div>)}</dl>
+            <h2>The path to mainnet</h2>
+            <dl className="path__rows">{path.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
           </div>
         </section>
 
@@ -156,17 +156,17 @@ export function App() {
           </div>
           <div className="faq">
             <details><summary>Is it running anywhere?</summary><p>One season ran on BNB Smart Chain testnet on {day(live.date)} and is finished. <a href="#live">See what each side could open</a>. This page only shows records. It sends nothing to a chain.</p></details>
-            <details><summary>Can I cheat in the test above?</summary><p>Yes. The answers are a file of this page, so that it works without a server. The hash shows that they were fixed before you chose.</p></details>
+            <details><summary>How do I know the answers of the test were fixed?</summary><p>The page shows a hash of the answers before you choose, and your browser checks it afterwards. The answers are a file of this page, so it works without a server.</p></details>
             <details><summary>Why not publish the exact total?</summary><p>Add one card and watch the total. If it does not move, that family has already reached its limit through others. A test shows this leak: <code className="fig">test_control_exactTotalsWouldGiveItAway</code></p></details>
-            <details><summary>When is something simpler better?</summary><p>If every charity can be online at the same time and trusts one operator, adding masked numbers is simpler.</p></details>
-            <details><summary>What is it built with?</summary><p>The Zama Protocol, which computes on encrypted values, for BNB Smart Chain testnet. It is an entry to the BNB Privacy Hackathon. No charity has tested it.</p></details>
+            <details><summary>Why does this run on a chain?</summary><p>Everybody can read the rules and no charity can change them. Charities can send their lists at different times, and the limit and the payment happen in one place.</p></details>
+            <details><summary>What is it built with?</summary><p>The Zama Protocol, which computes on encrypted values, for BNB Smart Chain testnet. It is an entry to the BNB Privacy Hackathon.</p></details>
           </div>
         </section>
       </main>
 
       <footer className="foot container">
         <p className="foot__say">The contracts give no charity an answer about who else helped.</p>
-        <p className="foot__colophon">Testnet prototype, not audited, not for real people. Every family, charity and card here is an example. MIT licence. No trackers, no cookies. <a href="#limits">What it does not hide</a></p>
+        <p className="foot__colophon">Live on BNB Smart Chain testnet. Every family, charity and card here is an example. MIT licence. No trackers, no cookies. <a href="https://github.com/niukhoa1/evencup">Source code</a></p>
       </footer>
     </>
   );

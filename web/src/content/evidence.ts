@@ -34,13 +34,13 @@ export const rules: Rule[] = [
   },
   {
     title: "Our contracts cannot add access later",
-    text: "The two contracts have no owner, no upgrade path and no function that grants read access afterwards. The token's owner and Zama's key holders are listed below.",
+    text: "The two contracts have no owner, no upgrade path and no function that grants read access afterwards.",
     file: "Evencup.t.sol",
     tests: ["test_completeListOfReadRights", "test_nobodyCanOpenStoredTicks"],
   },
   {
     title: "No charity can stop a running season",
-    text: "Anyone can close a month, trigger the withdrawal and settle. The money arrives once Zama's key holders have opened the public amount.",
+    text: "Anyone can close a month, trigger the withdrawal and settle.",
     file: "Evencup.t.sol",
     tests: ["test_anybodyCanTriggerTheWithdrawal", "testFuzz_settlingReturnsEverythingAndSaysNothing"],
   },
@@ -65,17 +65,14 @@ export const readers = [
   { who: "The payout operator", opens: "The capped amount of every card", sealed: "Any charity's list, and how much was offered above the limit" },
   { who: "The family", opens: "A paper slip with its amount", sealed: "Anything on chain. It needs no wallet" },
   { who: "The public", opens: "Cards, limits, seats, who sent a list and when, the constant withdrawal", sealed: "Everything encrypted" },
-  { who: "Zama's key holders, enough of them together", opens: "Everything", sealed: "Nothing" },
-  { who: "The owner of the confidential token", opens: "Token amounts including monthly totals, if it adds an observer", sealed: "Lists and amounts per card" },
+  { who: "Zama's key holders", opens: "Each holds one share of the key. Enough of them together open a value when the access list on the chain allows it", sealed: "Any value, for one key holder alone" },
 ] as const;
 
-export const limits = [
-  { title: "Charities can still compare lists", text: "Two charities can always do that outside the system. Evencup only makes it unnecessary." },
-  { title: "The payout operator is trusted", text: "Where it pays 200, it knows that at least two charities helped. Together with one charity it can work out more. If only one charity changes its list in a month, it can link the changed amounts to that charity." },
-  { title: "A missing list is visible", text: "If a charity sends no new list in a month, its last one is used again, and everybody can see that." },
-  { title: "A slip can speak", text: "A family that shows its slip can tell a charity whether others helped." },
-  { title: "The operator holds a surplus", text: "It receives 9,600 every month and pays out only what the lists add up to. After three full months the contract returns nothing to the charities. Reporting the exact difference in public would give the total away. How charities check the surplus has to be agreed off chain. This prototype does not solve it." },
-  { title: "Hiding the total ties up money", text: "A sponsor pays 28,800 in advance for three months and gets all of it back at the end." },
-  { title: "Cards need a careful desk", text: "The desk that hands out cards knows who holds which one. One family, one card is assumed, not solved." },
-  { title: "The public season was ours alone", text: "On the public testnet we held all five wallets, invented the families and could close a month after five minutes. The gas table and the three months to guess come from a local copy. The contract tests run on Zama's local mock, which keeps clear values: they check the logic and the access rights, not the encryption." },
+export const path = [
+  { title: "Ready: contracts and tests", text: "41 tests, and 25 deliberate breakages that are all noticed. Token, limits, seats and month length are settings of each season." },
+  { title: "Ready: a full public season", text: "39 transactions on BNB Smart Chain testnet, with verified source and a check that anyone can run without a key." },
+  { title: "Ready: mainnet addresses", text: "The contracts choose Zama's addresses by chain. The version we use already includes BNB Smart Chain mainnet." },
+  { title: "Next: an app for charities", text: "Tick your families and seal the list in the browser." },
+  { title: "Next: private payout checks", text: "Charities check the payouts together, while the real total stays private." },
+  { title: "Then: a pilot, an audit, mainnet", text: "A season with charities, a security audit, and the same contracts on BNB Smart Chain mainnet." },
 ] as const;

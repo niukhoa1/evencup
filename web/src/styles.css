@@ -260,12 +260,12 @@ th { font-weight: 500; }
 .gas__track { display: block; height: 8px; border-radius: var(--radius-pill); background: linear-gradient(var(--color-ink-2), var(--color-ink-2)) no-repeat 0 0 / calc(var(--s) * 100%) 100%, var(--color-paper-3); }
 .gas .caption { margin-top: var(--space-md); }
 
-/* ---------- limits ---------- */
-.limits { padding-block: var(--section-gap); background: var(--color-board); color: var(--color-board-type); }
-.limits__rows { margin: var(--space-2xl) 0 0; }
-.limits__rows > div { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xs) var(--gap-columns); align-items: center; min-height: 104px; padding-block: var(--space-md); border-top: 1px solid var(--color-board-rule); }
-.limits__rows dt { font-size: var(--text-title); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
-.limits__rows dd { margin: 0; color: var(--color-board-muted); font-size: var(--text-lead); line-height: 1.4; text-wrap: balance; }
+/* ---------- path ---------- */
+.path { padding-block: var(--section-gap); background: var(--color-board); color: var(--color-board-type); }
+.path__rows { margin: var(--space-2xl) 0 0; }
+.path__rows > div { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-2xs) var(--gap-columns); align-items: center; min-height: 104px; padding-block: var(--space-md); border-top: 1px solid var(--color-board-rule); }
+.path__rows dt { font-size: var(--text-title); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.path__rows dd { margin: 0; color: var(--color-board-muted); font-size: var(--text-lead); line-height: 1.4; text-wrap: balance; }
 
 /* ---------- run it ---------- */
 .run { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl) var(--gap-columns); padding-top: var(--section-gap); align-items: start; }
@@ -371,7 +371,7 @@ th { font-weight: 500; }
   .world { padding: var(--space-md); } .world__body { grid-template-columns: 80px minmax(0, 1fr); gap: var(--space-md); }
   .split-head, .bench__main, .rules__grid, .broken__head, .run, .foot { grid-template-columns: minmax(0, 1fr); }
   .side { min-height: 440px; border-left: 0; border-top: 1px solid var(--color-rule); }
-  .limits__rows > div { grid-template-columns: minmax(0, 1fr); }
+  .path__rows > div { grid-template-columns: minmax(0, 1fr); }
   .bench__foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
@@ -423,7 +423,7 @@ th { font-weight: 500; }
 /* ---------- below the first screens ----------
    These sections are laid out when they come near. Opening the page then lays out about half as many elements.
    The heights are estimates that only the scroll bar uses until then. */
-.month, .family, .rules, .broken, .live, .open, .limits, .run { content-visibility: auto; contain-intrinsic-height: auto 900px; }
-@media (max-width: 40rem) { .month, .family, .rules, .broken, .live, .open, .limits, .run { contain-intrinsic-height: auto 1300px; } }
+.month, .family, .rules, .broken, .live, .open, .path, .run { content-visibility: auto; contain-intrinsic-height: auto 900px; }
+@media (max-width: 40rem) { .month, .family, .rules, .broken, .live, .open, .path, .run { contain-intrinsic-height: auto 1300px; } }
 /* Once a link on the page has been followed, everything is laid out for real: jumping by estimates sometimes landed too low. */
-:root:has(:target) :is(.month, .family, .rules, .broken, .live, .open, .limits, .run) { content-visibility: visible; }
+:root:has(:target) :is(.month, .family, .rules, .broken, .live, .open, .path, .run) { content-visibility: visible; }

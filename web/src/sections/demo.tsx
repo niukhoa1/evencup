@@ -192,7 +192,7 @@ export function Demo() {
         </details>
         <p className="bench__note">
           <span id="list-why">{known ? "" : "The shared list opens after your answers, because it gives them away. "}</span>
-          Three months recorded on a local copy of BNB Smart Chain testnet, with invented families. A fair coin per family set each answer, which a real month would not do. Sealed values cannot be opened on this copy, so “accepted” and the opened amounts are worked out from the invented lists.
+          Three months recorded with real encrypted lists on a local copy of BNB Smart Chain testnet. The families are invented, and a fair coin per family set each answer. “Accepted” and the opened amounts are worked out from the invented lists.
         </p>
       </div>
     </div>

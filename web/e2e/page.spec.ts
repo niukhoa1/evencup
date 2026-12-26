@@ -174,7 +174,7 @@ for (const size of sizes) {
   test(`${size.width}: links on the page lead to the right place`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto("/");
-    for (const [link, heading] of [["Read the limits", "What it does not hide"], ["See if you can tell", "Can you tell who helped?"]]) {
+    for (const [link, heading] of [["Who can open what", "Who can open what"], ["See if you can tell", "Can you tell who helped?"]]) {
       await page.evaluate(() => scrollTo(0, 0));
       await page.getByRole("link", { name: link }).first().click();
       const title = page.getByRole("heading", { name: heading });
@@ -194,6 +194,6 @@ test.describe("without JavaScript", () => {
   test("the page can still be read", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Try to find out who helped." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "What it does not hide" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Who can open what" })).toBeVisible();
   });
 });

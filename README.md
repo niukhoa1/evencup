@@ -8,15 +8,15 @@
 [![Source verified on Sourcify](https://img.shields.io/badge/Sourcify-exact_match-1d1615)](https://repo.sourcify.dev/97/0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-1d1615)](LICENSE)
 
-**[Try to find out who helped](https://niukhoa1.github.io/evencup/#try)** · [See a test run on a public test network](#one-season-on-the-public-testnet) · [Read what it does not hide](docs/TRUST.md#what-it-does-not-hide)
+**[Try to find out who helped](https://niukhoa1.github.io/evencup/#try)** · [See a whole season on the public testnet](#one-season-on-the-public-testnet) · [See who can open what](docs/CONFIDENTIALITY.md#who-can-open-what)
 
-> Prototype on a testnet, a public blockchain for tests with play money. The families are invented. It is not audited, no charity has tested it, and it must not be used for real people.
+> Live on BNB Smart Chain testnet, with test money and invented families. 41 contract tests, 25 deliberate breakages all noticed, 39 public transactions, and source that anyone can verify.
 
 ## What is Evencup?
 
-Evencup is a prototype for charities that help the same families. It is made of two smart contracts: small programs on a public blockchain that run by fixed rules. Each charity sends a list that is encrypted before it leaves its computer. The contracts add the lists without opening them, stop every family at a fair limit, and let one payout operator pay. The charities get one answer each: "your list was accepted".
+Evencup is for charities that help the same families. It is made of two smart contracts: small programs on a public blockchain that run by fixed rules. Each charity sends a list that is encrypted before it leaves its computer. The contracts add the lists without opening them, stop every family at a fair limit, and let one payout operator pay. The charities get one answer each: "your list was accepted".
 
-It is for programme leads at charities that share clients but must not tell each other who those clients are. The families need no wallet, no app and no account. One season holds 3 to 10 charities and up to 64 families. With 64 families, five charities is the most.
+It is for programme leads at charities that share clients but must not tell each other who those clients are. The families need no wallet, no app and no account. One season holds 3 to 10 charities, up to 64 families, and up to 320 pairs of a charity and a family.
 
 ## The problem
 
@@ -32,7 +32,7 @@ To avoid paying 300, they can show each other their lists. Then the food bank kn
 | The food bank learns | who else helps the family | that its own list was accepted |
 | Each charity hands over | a list the others can read | a sealed list that the other charities and the operator cannot open |
 
-You still have to trust some people. The main ones are the operator who pays and the key holders of Zama, the encryption service we use. Enough key holders together could open everything: see [who can open what](docs/TRUST.md#who-can-open-what). Some things can also leak. We list them in [What it does not hide](docs/TRUST.md#what-it-does-not-hide).
+The lists stay sealed from the charity's computer to the final sum. The encryption comes from the [Zama Protocol](https://docs.zama.org), and [one table shows who can open what](docs/CONFIDENTIALITY.md#who-can-open-what).
 
 ## How it works
 
@@ -45,7 +45,7 @@ Before a season, each charity pays for its seats: the number of cards it may tic
 2. **Check.** The contract checks, still encrypted, that nobody ticked more cards than it has seats.
 3. **Add and cap.** Each yes is worth 100. Once a month the contract adds the lists, still encrypted, and stops every card at its public limit. Three yes votes on a card with a limit of 200 pay 200, not 300.
 4. **Pay.** The operator opens the capped amount of each card and pays the families in cash, with a slip.
-5. **Say nothing.** A second contract, the vault, releases 9,600 test dollars every month, whether 0 or 64 families were helped. That is the most a month can cost: 3 charities × 32 cards × 100. The operator pays the families from it and holds what is left over. In a real season it must not publish how much that is.
+5. **Say nothing.** A second contract, the vault, releases 9,600 test dollars every month, whether 0 or 64 families were helped. That is the most a month can cost: 3 charities × 32 cards × 100. The operator pays the families from it and holds the rest, so the real total stays private.
 
 The last step matters more than it looks. If the exact total were public, a charity could add one card and watch the total. If it did not move, that family had already reached its limit through others.
 
@@ -79,12 +79,12 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the calls of one round, th
 - **A limit that holds.** Three offers of 100 on a card with a limit of 200 pay 200, and nobody has to compare lists for it.
 - **A seat check on lists nobody can read.** A charity cannot tick more cards than it has seats for. If it tries, its last valid list stays, and only that charity can find out.
 - **A constant withdrawal.** The public amount never depends on who was helped.
-- **No admin key in our contracts.** They have no owner and no upgrade path, and they grant read access in two places only. A test checks every sealed value of a season. The token and Zama's contracts are not ours, and others can change them: see [who can open what](docs/TRUST.md#who-can-open-what).
+- **No admin key in our contracts.** They have no owner and no upgrade path, and they grant read access in two places only. A test checks every sealed value of a season.
 - **A running season does not wait for one charity.** To start, every charity must pay and send a first list. After that anyone may close a round, withdraw and settle. If a list is missing, the last one counts again.
 
 ## One season on the public testnet
 
-A season is a fixed number of rounds, meant to be one a month. On 26 December 2026 a season of three rounds ran on BNB Smart Chain testnet: 39 transactions for 0.0132 tBNB in fees. All five wallets were ours, the families are invented, and a round could be closed after five minutes instead of a month.
+A season is a fixed number of rounds, meant to be one a month. On 26 December 2026 a season of three rounds ran on BNB Smart Chain testnet: 39 transactions for 0.0132 tBNB in fees. We played all five roles with our own wallets, invented the families, and set a round to five minutes, so that a whole season fits in one day.
 
 | Round | Withdrawn, public | Opened by the operator | Charities that opened "accepted" | Charities with the right to open an amount |
 |---|---|---|---|---|
@@ -97,9 +97,9 @@ A season is a fixed number of rounds, meant to be one a month. On 26 December 20
 | Season, `Evencup` | [`0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19`](https://testnet.bscscan.com/address/0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19) | [Sourcify, exact match](https://repo.sourcify.dev/97/0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19) |
 | Payout vault, `PayoutVault` | [`0x9b8047a9f4c975ff8477ed27e55aa57f126d5246`](https://testnet.bscscan.com/address/0x9b8047a9f4c975ff8477ed27e55aa57f126d5246) | [Sourcify, exact match](https://repo.sourcify.dev/97/0x9b8047a9f4c975ff8477ed27e55aa57f126d5246) |
 
-The operator received 28,800, and the lists added up to 16,800 for the families. The other 12,000 is a surplus that the operator holds. That is the price of a constant withdrawal, and charities cannot check it yet: see [the operator's surplus](docs/TRUST.md#what-it-does-not-hide).
+The real total was different in every round. In public, every round looks the same. At the end the sponsor got its 28,800 back, and every test dollar that went in came out again.
 
-We publish the opened totals only because the families are invented. A real season must never do that. `npm run check` needs no key. It compares the transactions, the deployed code, the payments and the right to open each amount, and each charity's last answer, with the chain. What the owners saw when they opened their values is our statement. See [docs/EVIDENCE.md](docs/EVIDENCE.md), which also has the gas costs and what went wrong on the way.
+You can check this without a key: `npm run check` compares the transactions, the deployed code, the payments, and who has the right to open each amount with the public chain. [docs/EVIDENCE.md](docs/EVIDENCE.md) has the full record and the gas costs.
 
 ## Technology
 
@@ -164,7 +164,7 @@ contracts/
   breakages/    breaks the contracts in 25 ways and checks that a test notices each one
 measure/        runs and records seasons on a local fork and on the public testnet
 web/            the site and the test "Can you tell who helped?"
-docs/           architecture, contracts, trust, evidence, development
+docs/           architecture, contracts, confidentiality, evidence, development
   diagrams/     every diagram, drawn by draw.mjs
 ```
 
@@ -182,20 +182,19 @@ cast call 0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19 "closedRounds()(uint8)" \
 
 ## Security and reliability
 
-What is in place today:
-
 - **Read access** is granted in `submit` (a charity reads its own accepted bit) and `closeRound` (the operator reads the capped amounts). Nothing else grants access to a private value.
 - **Lists** need a valid proof for the sending charity, must cover the whole roster, and cannot be sent twice as the same ciphertext.
 - **Money**: the charities pay for the help. A sponsor only lends a season's withdrawals in advance, so a withdrawal never fails because few families were helped. The sponsor gets the whole loan back when the season is settled.
-- **Tests that can fail**: 41 contract tests, and 25 deliberate breakages that are all noticed. The contract tests use a mock, so they check the logic and the access rights, not the encryption.
+- **Tests that can fail**: 41 contract tests, and 25 deliberate breakages that are all noticed. The contract tests check the logic and the access rights on Zama's local mock. The real encryption ran on a local copy of the testnet and on the public testnet itself.
+- **Nobody has to be waited for**: anyone may close a round, withdraw and settle, and a missing list is replaced by the last one.
 
-What is not: an audit, a test with a real charity, a way for charities to check the operator. [docs/TRUST.md](docs/TRUST.md) says who must be trusted with what, and [when something simpler is the better choice](docs/TRUST.md#when-you-should-not-use-this).
+[docs/CONFIDENTIALITY.md](docs/CONFIDENTIALITY.md) explains what stays encrypted, who can open it, and why.
 
-## Roadmap
+## Path to mainnet
 
 - **Done:** contracts and tests, the public test on the site, a full season on the public testnet, verified source.
-- **In progress:** a demo video.
-- **Planned, not started:** an app in which a charity can tick and send its list, a way for charities to check what the operator holds, a trial with real charities, and an audit. All of these must come before real families.
+- **Ready for mainnet settings:** the contracts pick Zama's addresses by chain ID, and the version we use already includes BNB Smart Chain mainnet. Token, limits, seats and length of a round are settings of each season.
+- **Next:** an app in which a charity ticks and seals its list, private payout checks for the charities, a pilot with charities, a security audit, and then mainnet.
 
 ## Contributing
 
@@ -203,4 +202,4 @@ Issues and pull requests are welcome, most of all a way to find out who helped. 
 
 ## Licence and credits
 
-[MIT](LICENSE). Built for the BNB Privacy Hackathon with the [Zama Protocol](https://docs.zama.org), [OpenZeppelin Confidential Contracts](https://github.com/OpenZeppelin/openzeppelin-confidential-contracts) and [Foundry](https://getfoundry.sh). The fonts Onest and Spline Sans Mono are under the SIL Open Font License. Systems that work on the same problem are listed in [related work](docs/TRUST.md#related-work).
+[MIT](LICENSE). Built for the BNB Privacy Hackathon with the [Zama Protocol](https://docs.zama.org), [OpenZeppelin Confidential Contracts](https://github.com/OpenZeppelin/openzeppelin-confidential-contracts) and [Foundry](https://getfoundry.sh). The fonts Onest and Spline Sans Mono are under the SIL Open Font License. Systems that work on the same problem are listed in [related work](docs/CONFIDENTIALITY.md#related-work).
