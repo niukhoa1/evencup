@@ -56,7 +56,7 @@ The last step matters more than it looks. If the exact total were public, a char
 
 Guessing gets about 6 of 12, and the page tells you when your score is just luck. The answers were drawn at random. Before the lists were encrypted we fixed a fingerprint of the answers, called a hash, and your browser checks it. [How the test was recorded](docs/EVIDENCE.md#the-test-on-the-site)
 
-**Then send a list yourself.** On [the send page](https://niukhoa1.github.io/evencup/send/) you tick cards for the clinic, and your browser encrypts all 64 answers. The [season contract on BNB Smart Chain testnet](https://testnet.bscscan.com/address/0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b) checks the sealed list before anything is sent, and you need no wallet up to that point. With a wallet and a little test BNB you can send it. Everybody can see that your wallet sent a list. Your ticks and their number stay sealed. The season is open to anybody, with example cards and test money.
+**Then send a list yourself.** On [the send page](https://niukhoa1.github.io/evencup/send/) you tick cards for the clinic, and your browser encrypts all 64 answers. The [season contract on BNB Smart Chain testnet](https://testnet.bscscan.com/address/0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b) checks the sealed list before anything is sent, and you need no wallet up to that point. With a wallet and a little test BNB you can send it and open your own answer ([an example](https://testnet.bscscan.com/tx/0x179f3cc143e3d83a891363e58c3cefd89a93408dd12a1b361dcb160b0e414792)). Everybody can see that your wallet sent a list. Your ticks and their number stay sealed. The season is open to anybody, with example cards and test money.
 
 ## Architecture
 

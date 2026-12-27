@@ -106,7 +106,7 @@ Events: `FloatPaid`, `FloatReturned`, `Withdrawn`, `Refunded`. Their amounts fol
 
 A season is only open to its charities. In a practice season, [`PracticeSeat`](../contracts/src/PracticeSeat.sol) holds a charity's seat and passes on the sealed list of whoever calls it, so that anybody can send a real list with their own wallet. The last valid list of the round counts. It is for test money. In a real season every charity holds its seat itself, and this contract is not used. The practice season that [`practice.ts`](../measure/practice.ts) opens has a payout operator without a key, so nobody can open its amounts.
 
-A practice season of twelve months opened on BNB Smart Chain testnet on 27 December 2026. [The send page](https://niukhoa1.github.io/evencup/send/) uses it.
+A practice season of twelve months opened on BNB Smart Chain testnet on 27 December 2026. [The send page](https://niukhoa1.github.io/evencup/send/) uses it. [A list sent from that page the same day](https://testnet.bscscan.com/tx/0x179f3cc143e3d83a891363e58c3cefd89a93408dd12a1b361dcb160b0e414792) went into a block, and its wallet opened the answer through Zama: accepted.
 
 | Contract | Address |
 |---|---|
