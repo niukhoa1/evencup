@@ -125,13 +125,13 @@ export const diagrams = {
   "component-architecture": () => {
     const file = (x, y, w, name, what) => box(x, y, w, 58, "file", `\`${name}\``, [what], { size: 14.5, pad: 13, gap: 18 });
     return page(1000, 800, "From contract to claim", "Scripts record the numbers. Tests compare the page with the records.",
-      "The contracts folder holds two contracts, 41 tests and 25 deliberate breakages. The measure folder runs seasons on a local fork and on the public testnet and writes JSON records. The web folder turns the records into page data and builds a static site. GitHub Actions tests all three folders on every push to main and on every pull request, and GitHub Pages serves the site.", [
+      "The contracts folder holds the season contracts, 48 tests and 25 deliberate breakages. The measure folder runs seasons on a local fork and on the public testnet and writes JSON records. The web folder turns the records into page data and builds a static site. GitHub Actions tests all three folders on every push to main and on every pull request, and GitHub Pages serves the site.", [
         zone(40, 112, 290, 452, "`contracts/` Solidity, Foundry"), zone(355, 112, 290, 452, "`measure/` TypeScript, viem"), zone(670, 112, 290, 452, "`web/` React, Vite"),
         arrow([[185, 250], [185, 276]], "plain"), arrow([[185, 366], [185, 392]], "plain"), arrow([[185, 466], [185, 488]], "plain"),
         arrow([[395, 220], [375, 220], [375, 430], [395, 430]], "plain"), arrow([[500, 366], [500, 392]], "plain"), 
         arrow([[815, 250], [815, 276]], "plain"), arrow([[815, 366], [815, 392]], "plain"),
         arrow([[310, 202], [395, 202]], "plain"), arrow([[625, 422], [657, 422], [657, 202], [690, 202]], "plain"),
-        box(60, 152, 250, 98, "ours", "Evencup, PayoutVault", ["The two contracts.", "No owner, no upgrade."]), box(60, 276, 250, 90, "ours", "41 tests", ["Cap, seats, access, refunds,", "and what one charity sees."]),
+        box(60, 152, 250, 98, "ours", "Evencup, PayoutVault", ["The two contracts.", "No owner, no upgrade."]), box(60, 276, 250, 90, "ours", "48 tests", ["Cap, seats, access, refunds,", "and what one charity sees."]),
         box(60, 392, 250, 74, "ours", "25 breakages", ["Does a test notice each?"]), file(60, 488, 250, "results.json", "25 of 25 noticed"),
         box(395, 152, 230, 98, "ours", "season.ts, record.ts", ["Run seasons on a local copy", "of BSC testnet."]), box(395, 276, 230, 90, "ours", "live.ts", ["Plays one on the testnet.", "check.ts compares it later."]),
         box(395, 392, 230, 74, "file", "Three .json records", ["Two feed the page, one a test."], { pad: 13 }), label(395, 492, ["`draw.ts` draws and hashes the", "answers before any list is", "encrypted. `keystore.ts` and", "`opening.ts` are tested alone."], { gap: 19 }),

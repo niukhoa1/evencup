@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [EvencupTest, WhatACharitySeesTest]
+        suite: [EvencupTest, WhatACharitySeesTest, PracticeSeatTest]
     defaults:
       run:
         working-directory: contracts

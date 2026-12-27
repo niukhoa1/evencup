@@ -32,7 +32,7 @@ for (const [name, svg] of Object.entries(made)) {
 for (const f of readdirSync(join(root, "docs/diagrams"))) if (f.endsWith(".svg") && !made[f]) wrong.push(`${f} is not drawn by draw.mjs`);
 
 // CONTRACTS.md names every function that can be called, every error and every event.
-const source = read("contracts/src/Evencup.sol") + read("contracts/src/PayoutVault.sol"), reference = read("docs/CONTRACTS.md");
+const source = read("contracts/src/Evencup.sol") + read("contracts/src/PayoutVault.sol") + read("contracts/src/PracticeSeat.sol"), reference = read("docs/CONTRACTS.md");
 const names = new Set([
   ...[...source.matchAll(/function (\w+)\([^{;]*?\b(?:external|public)\b[^{;]*\{/g)].map((m) => m[1]),
   ...[...source.matchAll(/^ {4}(?:error|event) (\w+)\(/gm)].map((m) => m[1]),
@@ -44,7 +44,7 @@ const words = [...read("docs/diagrams/draw.mjs").matchAll(/"[^"\n]*"/g)].flatMap
 for (const code of new Set(words)) if (!names.has(code) && !["unwrap", "min"].includes(code)) wrong.push(`draw.mjs: there is no ${code} in the contracts`);
 
 // Counts.
-const tests = ["Evencup", "WhatACharitySees"].reduce((n, f) => n + read(`contracts/test/${f}.t.sol`).match(/function test/g).length, 0), broken = JSON.parse(read("contracts/breakages/results.json"));
+const tests = ["Evencup", "WhatACharitySees", "PracticeSeat"].reduce((n, f) => n + read(`contracts/test/${f}.t.sol`).match(/function test/g).length, 0), broken = JSON.parse(read("contracts/breakages/results.json"));
 for (const [page, words] of [["README.md", `${tests} contract tests, and ${broken.breakages} deliberate breakages`], ["docs/DEVELOPMENT.md", `all ${tests} tests`], ["docs/diagrams/draw.mjs", `"${tests} tests"`], ["docs/diagrams/draw.mjs", `${broken.noticed} of ${broken.breakages} noticed`]]) if (!read(page).includes(words)) wrong.push(`${page} should say "${words}"`);
 
 console.log(wrong.length ? wrong.join("\n") : `${pages.length} documents, ${links} links, ${Object.keys(made).length} diagrams and ${names.size} names are in order`);

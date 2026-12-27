@@ -1,0 +1,56 @@
+/* The send page. Everything else comes from ../styles.css. */
+.send { padding-top: var(--space-xl); }
+.send h1 { font-size: var(--text-display-s); }
+.send .bench { margin-top: var(--space-xl); }
+.send__bar { align-items: center; min-height: 69px; } /* the same with and without its buttons */
+.send__bar p { padding-left: var(--space-sm); font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.01em; }
+.send__bar > div { display: flex; gap: var(--space-xs); }
+
+.cards { list-style: none; margin: 0; padding: var(--space-md); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-2xs); align-content: start; }
+.card { display: grid; justify-items: center; gap: var(--space-2xs); width: 100%; padding: 6px 0 2px; border: 0; border-radius: var(--radius-stock); background: transparent; color: var(--color-muted); font: inherit; }
+button.card { cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+button.card[aria-disabled] { cursor: default; }
+@media (hover: hover) { button.card:not([aria-disabled]):hover { background: var(--color-paper); } }
+.card[aria-checked="true"] { background: var(--color-paper-2); box-shadow: inset 0 0 0 1.5px var(--color-ink); color: var(--color-ink); }
+.card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.card .cup { width: 42px; }
+.card .cup__mark { transition-delay: 0s; }
+.card__n { font-size: var(--text-sm); line-height: 1.4; }
+
+.side.send__side { padding: var(--space-lg) var(--space-xl); }
+.send__side .side__end { margin-top: var(--space-lg); padding-top: 0; } /* near the text, so that it is on the first screen */
+.send__side h2 { font-size: var(--text-title); line-height: 1.2; }
+.send__side h2:focus { outline: none; }
+.send__side h2 + p { margin-top: var(--space-xs); }
+.side p.side__note { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-paper-2); font-size: var(--text-sm); color: var(--color-ink); }
+.side__end--stack { flex-direction: column; }
+.side__end--stack .side__note { margin-top: 0; }
+.side__wait { margin-top: var(--space-md); }
+.side__facts a { color: inherit; }
+
+.doing { list-style: none; margin: var(--space-lg) 0 0; padding: 0; }
+.doing li { position: relative; padding: var(--space-sm) 0 var(--space-sm) var(--space-xl); border-top: 1px solid var(--color-rule); color: var(--color-muted); }
+.doing li::before { content: ""; position: absolute; left: 4px; top: 1.05em; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; }
+.doing .is-now { color: var(--color-ink); font-weight: 500; }
+.doing .is-now::before { border-width: 4px; animation: breathe 1.6s var(--ease-in-out) infinite; }
+.doing .is-done { color: var(--color-ink-2); }
+.doing .is-done::before { background: currentColor; }
+@keyframes breathe { 50% { opacity: 0.35; } }
+
+.leaves { margin-top: var(--space-md); border-block: 1px solid var(--color-rule); }
+.leaves summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.leaves__scroll { max-height: 176px; overflow: auto; }
+.leaves table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); text-align: left; }
+.leaves th, .leaves td { padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0; }
+.leaves .caption { padding-block: var(--space-xs) var(--space-sm); }
+
+@media (max-width: 40rem) {
+  .send { padding-top: var(--space-md); }
+  .send__bar { min-height: 0; }
+  .send__bar p { padding-left: var(--space-2xs); }
+  .send__bar > div { width: 100%; } .send__bar .btn { flex: 1; }
+  .cards { padding: var(--space-xs); gap: 2px; }
+  .side.send__side { padding: var(--space-md); }
+  .card { padding-block: 6px 2px; }
+  .card .cup { width: 32px; }
+}

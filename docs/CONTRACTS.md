@@ -101,3 +101,16 @@ Events: `Joined`, `Left`, `Opened`, `ListReceived`, `ListReused`, `RoundClosed`,
 Views: `floatAmount`, `withdrawal`, `withdrawals`, `rounds`, `season`, `floatPaid`, `locked`, `refunded`, `token`, `underlying`, `operator`, `sponsor`.
 
 Events: `FloatPaid`, `FloatReturned`, `Withdrawn`, `Refunded`. Their amounts follow from the public rules.
+
+## `PracticeSeat`
+
+A season is only open to its charities. In a practice season, [`PracticeSeat`](../contracts/src/PracticeSeat.sol) holds a charity's seat and passes on the sealed list of whoever calls it, so that anybody can send a real list with their own wallet. The last valid list of the round counts. It is for test money. In a real season every charity holds its seat itself, and this contract is not used. The practice season that [`practice.ts`](../measure/practice.ts) opens has a payout operator without a key, so nobody can open its amounts.
+
+| Function | Who | What it does | Refuses with |
+|---|---|---|---|
+| `sit(season)` | the keeper, set when it is deployed | Pays the contribution and joins a season, once | `NotAllowed`, `AlreadySeated` |
+| `send(ticks, proof)` | anyone | Passes a list on to `submit`, and lets the sender alone open "was my list within the seats?" | `OtherOrder` if the sealed answers are not in the order in which they were encrypted, and everything that `submit` refuses |
+
+Encrypt the list with the season as `contractAddress` and the seat as `userAddress`. All visitors share the seat, so without `OtherOrder` somebody could repeat one sealed answer of another visitor more often than there are seats, and read it from the answer about the seats. `test_nobodyCanQuestionTheListOfAnotherVisitor` tries that. The answer belongs to the wallet whose transaction brings the list first. A copy that overtakes it gets that one yes or no, never a tick.
+
+Views: `answerOf(visitor)`, a handle that only this visitor can open, `season` and `keeper`. Event: `Passed`, with the visitor and the round.

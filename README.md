@@ -10,7 +10,7 @@
 
 **[Try to find out who helped](https://niukhoa1.github.io/evencup/#try)** · [See a whole season on the public testnet](#one-season-on-the-public-testnet) · [See who can open what](docs/CONFIDENTIALITY.md#who-can-open-what)
 
-> Live on BNB Smart Chain testnet, with test money and invented families. 41 contract tests, 25 deliberate breakages all noticed, 39 public transactions, and source that anyone can verify.
+> Live on BNB Smart Chain testnet, with test money and invented families. 48 contract tests, 25 deliberate breakages all noticed, 39 public transactions, and source that anyone can verify.
 
 ## What is Evencup?
 
@@ -59,7 +59,7 @@ Guessing gets about 6 of 12, and the page tells you when your score is just luck
 ## Architecture
 
 ![People on top: charities, sponsor, families, operator. In the middle, on BNB Smart Chain testnet: the Evencup contract, the PayoutVault contract and a confidential token. Below, the Zama Protocol: relayer, coprocessors and key holders.](docs/diagrams/system-architecture.svg)
-*The whole system. We wrote the dark boxes. There is no backend and no database: the state is on the chain, and the site only shows records.*
+*The whole system. We wrote the dark boxes. There is no backend and no database: the state is on the chain, and the home page only shows records.*
 
 1. The charity's computer encrypts the list. Zama checks its proof and signs that it is well formed.
 2. The charity sends the sealed list to the `Evencup` contract.
@@ -79,7 +79,7 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the calls of one round, th
 - **A limit that holds.** Three offers of 100 on a card with a limit of 200 pay 200, and nobody has to compare lists for it.
 - **A seat check on lists nobody can read.** A charity cannot tick more cards than it has seats for. If it tries, its last valid list stays, and only that charity can find out.
 - **A constant withdrawal.** The public amount never depends on who was helped.
-- **No admin key in our contracts.** They have no owner and no upgrade path, and they grant read access in two places only. A test checks every sealed value of a season.
+- **No admin key in the season contracts.** `Evencup` and `PayoutVault` have no owner and no upgrade path, and they grant read access in two places only. A test checks every sealed value of a season.
 - **A running season does not wait for one charity.** To start, every charity must pay and send a first list. After that anyone may close a round, withdraw and settle. If a list is missing, the last one counts again.
 
 ## One season on the public testnet
@@ -159,8 +159,8 @@ Each block starts in the `evencup` folder. For builds, browser tests, the local 
 
 ```text
 contracts/
-  src/          Evencup.sol (lists, limits, rounds) and PayoutVault.sol (the constant withdrawal)
-  test/         41 tests; WhatACharitySees.t.sol holds the main promise
+  src/          Evencup.sol (lists, limits, rounds), PayoutVault.sol (the constant withdrawal), PracticeSeat.sol (a seat to try)
+  test/         48 tests; WhatACharitySees.t.sol holds the main promise
   breakages/    breaks the contracts in 25 ways and checks that a test notices each one
 measure/        runs and records seasons on a local fork and on the public testnet
 web/            the site and the test "Can you tell who helped?"
@@ -182,10 +182,10 @@ cast call 0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19 "closedRounds()(uint8)" \
 
 ## Security and reliability
 
-- **Read access** is granted in `submit` (a charity reads its own accepted bit) and `closeRound` (the operator reads the capped amounts). Nothing else grants access to a private value.
+- **Read access** is granted in `submit` (a charity reads its own accepted bit) and `closeRound` (the operator reads the capped amounts). In these two contracts nothing else grants access to a private value. The practice seat passes the accepted bit on to the visitor who sent the list.
 - **Lists** need a valid proof for the sending charity, must cover the whole roster, and cannot be sent twice as the same ciphertext.
 - **Money**: the charities pay for the help. A sponsor only lends a season's withdrawals in advance, so a withdrawal never fails because few families were helped. The sponsor gets the whole loan back when the season is settled.
-- **Tests that can fail**: 41 contract tests, and 25 deliberate breakages that are all noticed. The contract tests check the logic and the access rights on Zama's local mock. The real encryption ran on a local copy of the testnet and on the public testnet itself.
+- **Tests that can fail**: 48 contract tests, and 25 deliberate breakages that are all noticed. The contract tests check the logic and the access rights on Zama's local mock. The real encryption ran on a local copy of the testnet and on the public testnet itself.
 - **Nobody has to be waited for**: anyone may close a round, withdraw and settle, and a missing list is replaced by the last one.
 
 [docs/CONFIDENTIALITY.md](docs/CONFIDENTIALITY.md) explains what stays encrypted, who can open it, and why.

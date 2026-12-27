@@ -9,6 +9,7 @@
     "record": "node record.ts",
     "rehearse": "node live.ts --rehearse",
     "live": "node live.ts",
+    "practice": "node practice.ts",
     "check": "node check.ts",
     "test": "node --test keystore.test.ts opening.test.ts"
   },

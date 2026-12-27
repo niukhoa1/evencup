@@ -1,11 +1,13 @@
-// Writes the first view into dist/index.html, so the page can be read before and without its script.
+// Writes the first view into every page of dist, so it can be read before and without its script.
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const { render } = await import(pathToFileURL(resolve("dist-server/entry-server.js")).href);
-const page = readFileSync("dist/index.html", "utf8");
+const { pages } = await import(pathToFileURL(resolve("dist-server/entry-server.js")).href);
 const slot = "<!--app-->";
-if (page.split(slot).length !== 2) throw new Error("index.html needs exactly one place for the app");
-writeFileSync("dist/index.html", page.replace(slot, () => render()));
+for (const [name, view] of Object.entries<string>(pages())) {
+  const page = readFileSync(`dist/${name}`, "utf8");
+  if (page.split(slot).length !== 2) throw new Error(`${name} needs exactly one place for the app`);
+  writeFileSync(`dist/${name}`, page.replace(slot, () => view));
+}
 rmSync("dist-server", { recursive: true });

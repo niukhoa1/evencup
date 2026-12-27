@@ -374,8 +374,8 @@ th { font-weight: 500; }
   .path__rows > div { grid-template-columns: minmax(0, 1fr); }
   .bench__foot { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 47rem) { .nav nav a.nav__more { display: none; } }
 @media (max-width: 40rem) {
-  .nav nav a.nav__more { display: none; }
   .hero__actions { width: 100%; } .hero__actions .btn { flex: 1; padding: 0 var(--space-xs); }
   .worlds__bar { grid-template-columns: minmax(0, 1fr); } .worlds__bar .seg, .worlds__bar .btn { justify-self: stretch; }
   .bench__bar .seg { width: 100%; }

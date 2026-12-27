@@ -1,5 +1,7 @@
 // Facts shown on the page. test/evidence.test.ts checks the test names, the test count and the gas table.
 
+import { practice } from "../send/config.ts";
+
 export interface Rule {
   title: string;
   text: string;
@@ -46,7 +48,7 @@ export const rules: Rule[] = [
   },
 ];
 
-export const testCount = 41;
+export const testCount = 48;
 
 /** Gas on a local copy of BNB Smart Chain testnet, from measure/results.json. */
 export const gas = [
@@ -68,11 +70,15 @@ export const readers = [
   { who: "Zama's key holders", opens: "Each holds one share of the key. Enough of them together open a value when the access list on the chain allows it", sealed: "Any value, for one key holder alone" },
 ] as const;
 
+const app = practice
+  ? { title: "Ready: sealing in the browser", text: "Tick your families, seal the list in the browser and send it with your own wallet." }
+  : { title: "Next: an app for charities", text: "Tick your families and seal the list in the browser." };
+
 export const path = [
-  { title: "Ready: contracts and tests", text: "41 tests, and 25 deliberate breakages that are all noticed. Token, limits, seats and month length are settings of each season." },
+  { title: "Ready: contracts and tests", text: "48 tests, and 25 deliberate breakages that are all noticed. Token, limits, seats and month length are settings of each season." },
   { title: "Ready: a full public season", text: "39 transactions on BNB Smart Chain testnet, with verified source and a check that anyone can run without a key." },
   { title: "Ready: mainnet addresses", text: "The contracts choose Zama's addresses by chain. The version we use already includes BNB Smart Chain mainnet." },
-  { title: "Next: an app for charities", text: "Tick your families and seal the list in the browser." },
+  app,
   { title: "Next: private payout checks", text: "Charities check the payouts together, while the real total stays private." },
   { title: "Then: a pilot, an audit, mainnet", text: "A season with charities, a security audit, and the same contracts on BNB Smart Chain mainnet." },
 ] as const;

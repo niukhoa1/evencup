@@ -15,7 +15,7 @@ git submodule update --init
 ```sh
 cd contracts
 npm ci --legacy-peer-deps --ignore-scripts
-FOUNDRY_PROFILE=dev forge test                                   # all 41 tests, unoptimised build
+FOUNDRY_PROFILE=dev forge test                                   # all 48 tests, unoptimised build
 FOUNDRY_PROFILE=dev forge test --match-contract WhatACharitySees # only the main promise
 forge build                                                      # the optimised build that the scripts deploy
 ```
@@ -66,6 +66,7 @@ Then, in a second terminal:
 |---|---|---|
 | `npm run season` | Measures gas with and without an overlap | `results.json` |
 | `npm run record` | Records three new months for the site. New families, new answers | `recorded-season.json` |
+| `npm run practice -- --rehearse` | Opens a practice season, in which anybody may send a list from the site | `web/.env.rehearsal`, not in Git |
 | `npm run rehearse` | Plays the public season with test accounts, without opening private values | `rehearsal-season.json` and `rehearsal-state.json`, not in Git |
 
 A rehearsal that was stopped goes on where it was, as long as the same local copy is running. To play a new one, delete `measure/rehearsal-state.json` first.
@@ -85,6 +86,22 @@ npm run build      # type check, build and prerender into dist/
 npm run e2e        # needs the build and Google Chrome; accessibility, keyboard, four screen sizes
 ```
 
+### The send page
+
+`web/send/` is a page on which a visitor ticks cards, seals the list in the browser and sends it to a practice season. It is part of the build only when `web/src/data/practice.json` names a season. `npm run e2e` tests it with stand-ins for Zama, the node and the wallet. To run it with real encryption, a throw-away wallet and a local copy of the testnet:
+
+```sh
+cd measure
+npm run fork                      # leave this running in its own terminal
+npm run practice -- --rehearse    # in a second terminal: opens a practice season on the copy
+cd ../web
+npm run rehearse                  # builds the site for the copy, then ticks, seals, sends and checks who may open the answer
+```
+
+Afterwards run `npm run build` again, because this leaves a build for the local copy in `dist`. `npm run practice -- --wallet 0x...` opens a practice season on the public testnet and writes `practice.json`. It asks for the password of the key file and for a "yes", and needs 0.012 test BNB at the usual gas price.
+
+### Records and publishing
+
 After `npm run record` or `npm run live`, run `npm run data`. It copies the named fields into `src/data`. After `npm run season`, copy the new gas figures by hand into `web/src/content/evidence.ts` and `docs/EVIDENCE.md`. Without this `npm test` fails, because the gas of a list changes a little on every run. If you only wanted to try a script, put the old record back, for example with `git restore measure/results.json` in the `evencup` folder.
 
 To publish, push the content of `web/dist` to the `gh-pages` branch once the tests on GitHub have passed.
@@ -102,4 +119,4 @@ We looked at Mermaid, D2 and Graphviz first. They place boxes by themselves, whi
 
 ## What runs on GitHub
 
-[`test.yml`](../.github/workflows/test.yml) runs on every push to `main` and on every pull request: the contract tests in two parallel jobs, the script tests, the site's tests with build and browser, and the check of these documents.
+[`test.yml`](../.github/workflows/test.yml) runs on every push to `main` and on every pull request: the contract tests in three parallel jobs, the script tests, the site's tests with build and browser, and the check of these documents.

@@ -31,7 +31,7 @@ What stays encrypted, who can open it, and why it is built this way. For how it 
 
 Decryption itself is done by Zama's key holders. Each has only a share of the key. Enough of them must act together to open a value, and they do it when the access list on the chain allows it. The money moves in a confidential ERC-7984 token, whose owner can appoint an observer for token amounts. Lists and amounts per card never go through the token.
 
-Our contracts have no owner, no upgrade path and no function that grants access later. Private values can be opened through two grants only, in `submit` and `closeRound`. Withdrawals and refunds make their own amounts public, and those are constants that follow from the public rules. [`test_completeListOfReadRights`](../contracts/test/Evencup.t.sol) walks through every ciphertext of a whole season, settlement included, and checks who can open it.
+`Evencup` and `PayoutVault` have no owner, no upgrade path and no function that grants access later. Private values can be opened through two grants only, in `submit` and `closeRound`. Withdrawals and refunds make their own amounts public, and those are constants that follow from the public rules. [`test_completeListOfReadRights`](../contracts/test/Evencup.t.sol) walks through every ciphertext of a whole season, settlement included, and checks who can open it.
 
 ## Four choices that keep the secret
 

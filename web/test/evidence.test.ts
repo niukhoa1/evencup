@@ -4,7 +4,7 @@ import { test } from "node:test";
 import * as facts from "../src/content/evidence.ts";
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-const suites = { "Evencup.t.sol": read("contracts/test/Evencup.t.sol"), "WhatACharitySees.t.sol": read("contracts/test/WhatACharitySees.t.sol") };
+const suites = { "Evencup.t.sol": read("contracts/test/Evencup.t.sol"), "WhatACharitySees.t.sol": read("contracts/test/WhatACharitySees.t.sol"), "PracticeSeat.t.sol": read("contracts/test/PracticeSeat.t.sol") };
 const testsIn = (source: string) => [...source.matchAll(/function (test\w+)\(/g)].map((m) => m[1]);
 
 test("every rule names tests that exist", () => {

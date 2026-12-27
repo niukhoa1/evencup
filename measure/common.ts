@@ -24,7 +24,7 @@ const artifact = (name: string) => {
   const a = JSON.parse(readFileSync(path, "utf8"));
   return { abi: a.abi, bytecode: a.bytecode.object as Hex };
 };
-export const Cup = artifact("Evencup"), Vault = artifact("PayoutVault");
+export const Cup = artifact("Evencup"), Vault = artifact("PayoutVault"), Seat = artifact("PracticeSeat");
 export const erc20 = parseAbi([
   "function mint(address,uint256)", "function approve(address,uint256) returns (bool)", "function balanceOf(address) view returns (uint256)",
 ]);

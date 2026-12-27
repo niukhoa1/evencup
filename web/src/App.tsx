@@ -3,6 +3,7 @@ import broken from "./data/broken.json";
 import live from "./data/live.json";
 import season from "./data/season.json";
 import { gas, gasCap, largestClose, listNoise, path, readers, testCount } from "./content/evidence.ts";
+import { practice } from "./send/config.ts";
 import { Demo } from "./sections/demo.tsx";
 import { Live } from "./sections/live.tsx";
 import { Slip } from "./sections/slip.tsx";
@@ -38,7 +39,8 @@ export function App() {
           <a className="nav__more" href="#month">How it works</a>
           <a className="nav__more" href="#tests">Tests</a>
           <a className="nav__more" href="#live">On testnet</a>
-          <a href="#open">Who can open what</a>
+          <a className={practice ? "nav__more" : ""} href="#open">Who can open what</a>
+          {practice && <a href="./send/">Send a list</a>}
         </nav>
       </header>
 
@@ -48,7 +50,7 @@ export function App() {
           <div className="hero__row">
             <div className="hero__say">
               <p className="lead">Evencup lets several charities top up the same family to a fair amount. None is told who else helped.</p>
-              <p className="caption">A whole season ran on BNB Smart Chain testnet. <a href="#live">See what it shows</a></p>
+              <p className="caption">A whole season ran on BNB Smart Chain testnet. <a href="#live">See what it shows</a>{practice && <>, or <a href="./send/">send a sealed list yourself</a></>}</p>
             </div>
             <div className="hero__actions">
               <a className="btn btn--ink" href="#try">See if you can tell</a>
@@ -155,7 +157,7 @@ export function App() {
             <div className="cmd"><pre tabIndex={0} aria-label="Commands"><code>{COMMANDS}</code></pre><CopyButton text={COMMANDS}>Copy commands</CopyButton></div>
           </div>
           <div className="faq">
-            <details><summary>Is it running anywhere?</summary><p>One season ran on BNB Smart Chain testnet on {day(live.date)} and is finished. <a href="#live">See what each side could open</a>. This page only shows records. It sends nothing to a chain.</p></details>
+            <details><summary>Is it running anywhere?</summary><p>One season ran on BNB Smart Chain testnet on {day(live.date)} and is finished. <a href="#live">See what each side could open</a>. This page only shows records and sends nothing to a chain.{practice && <> To send a list to a practice season, use <a href="./send/">the send page</a>.</>}</p></details>
             <details><summary>How do I know the answers of the test were fixed?</summary><p>The page shows a hash of the answers before you choose, and your browser checks it afterwards. The answers are a file of this page, so it works without a server.</p></details>
             <details><summary>Why not publish the exact total?</summary><p>Add one card and watch the total. If it does not move, that family has already reached its limit through others. A test shows this leak: <code className="fig">test_control_exactTotalsWouldGiveItAway</code></p></details>
             <details><summary>Why does this run on a chain?</summary><p>Everybody can read the rules and no charity can change them. Charities can send their lists at different times, and the limit and the payment happen in one place.</p></details>
