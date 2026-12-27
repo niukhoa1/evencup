@@ -151,7 +151,7 @@ export function Send() {
       <main id="main" className="send container">
         <div className="split-head">
           <h1>Send a sealed list</h1>
-          <p className="lead">You are the clinic. Tick the families you want to help. Your browser seals all 64 answers, and one transaction sends them to BNB Smart Chain testnet.</p>
+          <p className="lead">You are the clinic. Tick the families you want to help. Your browser seals all 64 answers, and one transaction sends them to BNB testnet.</p>
         </div>
 
         <div className="bench">
