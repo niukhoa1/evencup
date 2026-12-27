@@ -341,6 +341,7 @@ th { font-weight: 500; }
 
 /* ---------- who can open what ---------- */
 .hero__say { display: grid; gap: var(--space-xs); }
+.hero__say .caption { max-width: 42rem; /* not ch: that changes when the font arrives */ }
 .live { margin-top: var(--section-gap-l); }
 .live a { overflow-wrap: anywhere; }
 .live__table { width: 100%; margin-top: var(--space-2xl); border-collapse: collapse; }

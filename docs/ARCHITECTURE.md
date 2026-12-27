@@ -27,7 +27,7 @@ In all diagrams, dark boxes are our code, dashed boxes are other people's system
 
 The two contracts are separate on purpose. Before the season opens, each can only give back what was paid into it. After that, `Evencup` keeps the lists and sends its money only to the vault, sealed. `PayoutVault` never sees a list. It pays one constant public amount for every closed round, and at the end the refunds. All these amounts follow from the public rules.
 
-There is no server and no database of ours. A charity's computer talks to the relayer and to the chain. The site is a set of static files that shows recorded seasons. The home page has no wallet button and sends nothing to a chain. A separate [send page](DEVELOPMENT.md#the-send-page), built only while a practice season is open, seals a list in the browser and sends it with the wallet of the visitor.
+There is no server and no database of ours. A charity's computer talks to the relayer and to the chain. The site is a set of static files that shows recorded seasons. The home page has no wallet button and sends nothing to a chain. A separate [send page](https://niukhoa1.github.io/evencup/send/) seals a list in the browser and sends it with the wallet of the visitor.
 
 ## What happens to one yes
 

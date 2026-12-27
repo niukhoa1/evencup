@@ -1,3 +1,4 @@
+import practice from "../src/data/practice.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -152,10 +153,11 @@ test("the cup stops at its line", async ({ page }) => {
   await expect(slip).toHaveText("0 test dollars");
 });
 
-for (const size of sizes) {
-  test(`${size.width}: nothing moves while the page loads`, async ({ page }) => {
+for (const path of practice ? ["/", "/send/"] : ["/"]) for (const size of sizes) {
+  test(`${path} ${size.width}: nothing moves while the page loads`, async ({ page }) => {
     await page.setViewportSize(size);
-    await page.goto("/");
+    await page.route("**/*.woff2", async (r) => { await new Promise((go) => setTimeout(go, 300)); await r.continue(); }); // so the fallback font is always seen first
+    await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
     const shift = await page.evaluate(() => new Promise<{ sum: number; what: string[] }>((done) => {

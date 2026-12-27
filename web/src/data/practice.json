@@ -1,1 +1,7 @@
-null
+{
+ "season": "0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b",
+ "vault": "0x4dd3a3f63fc8f94eeb44f085d693e830da5c9cfe",
+ "seat": "0x2d27b261471a2d35ec301f757de579a60cb37fcd",
+ "seats": 32,
+ "cards": 64
+}

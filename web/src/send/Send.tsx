@@ -264,7 +264,7 @@ export function Send() {
 
       <footer className="foot container">
         <p className="foot__say">The contract adds up sealed lists without opening one.</p>
-        <p className="foot__colophon">No trackers, no cookies. This page talks to a public node of BNB Smart Chain testnet and to Zama’s testnet service. Test money only. <a href={REPO}>Source code</a></p>
+        <p className="foot__colophon">No trackers, no cookies. This page talks to Zama’s testnet service and to public nodes of BNB Smart Chain testnet and Ethereum testnet. Test money only. <a href={REPO}>Source code</a></p>
       </footer>
     </>
   );

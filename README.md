@@ -8,7 +8,7 @@
 [![Source verified on Sourcify](https://img.shields.io/badge/Sourcify-exact_match-1d1615)](https://repo.sourcify.dev/97/0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-1d1615)](LICENSE)
 
-**[Try to find out who helped](https://niukhoa1.github.io/evencup/#try)** · [See a whole season on the public testnet](#one-season-on-the-public-testnet) · [See who can open what](docs/CONFIDENTIALITY.md#who-can-open-what)
+**[Try to find out who helped](https://niukhoa1.github.io/evencup/#try)** · **[Send a sealed list](https://niukhoa1.github.io/evencup/send/)** · [See a whole season on the public testnet](#one-season-on-the-public-testnet) · [See who can open what](docs/CONFIDENTIALITY.md#who-can-open-what)
 
 > Live on BNB Smart Chain testnet, with test money and invented families. 48 contract tests, 25 deliberate breakages all noticed, 39 public transactions, and source that anyone can verify.
 
@@ -55,6 +55,8 @@ The last step matters more than it looks. If the exact total were public, a char
 *You play the clinic. You get your own list and the public record of a month, and say for twelve families whether somebody else helps too.*
 
 Guessing gets about 6 of 12, and the page tells you when your score is just luck. The answers were drawn at random. Before the lists were encrypted we fixed a fingerprint of the answers, called a hash, and your browser checks it. [How the test was recorded](docs/EVIDENCE.md#the-test-on-the-site)
+
+**Then send a list yourself.** On [the send page](https://niukhoa1.github.io/evencup/send/) you tick cards for the clinic, and your browser encrypts all 64 answers. The [season contract on BNB Smart Chain testnet](https://testnet.bscscan.com/address/0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b) checks the sealed list before anything is sent, and you need no wallet up to that point. With a wallet and a little test BNB you can send it. Everybody can see that your wallet sent a list. Your ticks and their number stay sealed. The season is open to anybody, with example cards and test money.
 
 ## Architecture
 
@@ -192,9 +194,9 @@ cast call 0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19 "closedRounds()(uint8)" \
 
 ## Path to mainnet
 
-- **Done:** contracts and tests, the public test on the site, a full season on the public testnet, verified source.
+- **Done:** contracts and tests, the public test on the site, a full season on the public testnet, verified source, and a page that seals a list in the browser and sends it.
 - **Ready for mainnet settings:** the contracts pick Zama's addresses by chain ID, and the version we use already includes BNB Smart Chain mainnet. Token, limits, seats and length of a round are settings of each season.
-- **Next:** an app in which a charity ticks and seals its list, private payout checks for the charities, a pilot with charities, a security audit, and then mainnet.
+- **Next:** private payout checks for the charities, a pilot with charities, a security audit, and then mainnet.
 
 ## Contributing
 

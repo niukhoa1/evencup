@@ -88,7 +88,7 @@ npm run e2e        # needs the build and Google Chrome; accessibility, keyboard,
 
 ### The send page
 
-`web/send/` is a page on which a visitor ticks cards, seals the list in the browser and sends it to a practice season. It is part of the build only when `web/src/data/practice.json` names a season. `npm run e2e` tests it with stand-ins for Zama, the node and the wallet. To run it with real encryption, a throw-away wallet and a local copy of the testnet:
+`web/send/` is a page on which a visitor ticks cards, seals the list in the browser and sends it to a practice season. It is part of the build only when `web/src/data/practice.json` names a season, as it does now. `npm run e2e` tests it with stand-ins for Zama, the node and the wallet. To run it with real encryption, a throw-away wallet and a local copy of the testnet:
 
 ```sh
 cd measure

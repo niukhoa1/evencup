@@ -106,6 +106,14 @@ Events: `FloatPaid`, `FloatReturned`, `Withdrawn`, `Refunded`. Their amounts fol
 
 A season is only open to its charities. In a practice season, [`PracticeSeat`](../contracts/src/PracticeSeat.sol) holds a charity's seat and passes on the sealed list of whoever calls it, so that anybody can send a real list with their own wallet. The last valid list of the round counts. It is for test money. In a real season every charity holds its seat itself, and this contract is not used. The practice season that [`practice.ts`](../measure/practice.ts) opens has a payout operator without a key, so nobody can open its amounts.
 
+A practice season of twelve months opened on BNB Smart Chain testnet on 27 December 2026. [The send page](https://niukhoa1.github.io/evencup/send/) uses it.
+
+| Contract | Address |
+|---|---|
+| `Evencup` | [`0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b`](https://testnet.bscscan.com/address/0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b) |
+| `PayoutVault` | [`0x4dd3a3f63fc8f94eeb44f085d693e830da5c9cfe`](https://testnet.bscscan.com/address/0x4dd3a3f63fc8f94eeb44f085d693e830da5c9cfe) |
+| `PracticeSeat` of the clinic | [`0x2d27b261471a2d35ec301f757de579a60cb37fcd`](https://testnet.bscscan.com/address/0x2d27b261471a2d35ec301f757de579a60cb37fcd) |
+
 | Function | Who | What it does | Refuses with |
 |---|---|---|---|
 | `sit(season)` | the keeper, set when it is deployed | Pays the contribution and joins a season, once | `NotAllowed`, `AlreadySeated` |
