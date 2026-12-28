@@ -88,15 +88,19 @@ for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]
 
 for (const [width, height] of [[390, 844], [1440, 900]]) test(`live ${width}: nothing moves when the answers arrive`, async ({ page }) => {
   await page.setViewportSize({ width, height });
-  await open(page);
+  let go = () => {};
+  await open(page, { hold: new Promise((r) => { go = r; }) });
+  await expect(page.getByText("Asking 1,152 questions…")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready); // page.spec.ts looks at the fonts
+  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    const what: string[] = (window as any).shifts = [];
+    new PerformanceObserver((list) => { for (const e of list.getEntries() as any[]) if (e.value > 0.0005) what.push(`${e.value.toFixed(4)} ${e.sources.map((s: any) => s.node?.className || s.node?.nodeName)}`); }).observe({ type: "layout-shift" });
+  });
+  go();
   await answered(page);
   await page.waitForTimeout(1200);
-  const shifts = await page.evaluate(() => new Promise<string[]>((done) => {
-    const what: string[] = [];
-    new PerformanceObserver((list) => { for (const e of list.getEntries() as any[]) if (e.value > 0.0005) what.push(`${e.value.toFixed(4)} ${e.sources.map((s: any) => s.node?.className || s.node?.nodeName)}`); }).observe({ type: "layout-shift", buffered: true });
-    setTimeout(() => done(what), 200);
-  }));
-  expect(shifts).toEqual([]);
+  expect(await page.evaluate(() => (window as any).shifts)).toEqual([]);
 });
 
 test("the board shows what the chain says, also when it is not what we expect", async ({ page }) => {

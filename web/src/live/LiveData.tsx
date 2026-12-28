@@ -76,7 +76,7 @@ export function LiveData() {
       <main id="main" className="data container">
         <div className="split-head">
           <h1>Ask the chain who can open an amount</h1>
-          <p className="lead">Evencup lets several charities top up the same family, and none is told who else helped. Here your browser asks BNB testnet who may open each of the {AMOUNTS} sealed amounts of a finished season.</p>
+          <p className="lead">{`Evencup lets several charities top up the same family, and none is told who else helped. Here your browser asks BNB testnet who may open each of the ${AMOUNTS} sealed amounts of a finished season.`}</p>
         </div>
 
         <Board reading={reading} state={state} now={now} onRead={read} />
