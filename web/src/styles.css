@@ -343,6 +343,10 @@ th { font-weight: 500; }
 .hero__say { display: grid; gap: var(--space-xs); }
 .live { margin-top: var(--section-gap-l); }
 .live a { overflow-wrap: anywhere; }
+.strip { display: grid; grid-template-columns: 238px minmax(0, 1fr) auto; gap: var(--space-md) var(--space-xl); align-items: center; margin-top: var(--space-xl); padding: var(--space-lg) var(--space-xl); border-radius: var(--radius-card); background: var(--color-board); color: var(--color-board-muted); }
+.strip svg { width: 100%; height: auto; fill: oklch(50% 0.014 45); } .strip .is-open { fill: var(--color-accent); }
+.strip strong { display: block; font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.015em; color: var(--color-board-type); } .strip .btn { overflow-wrap: normal; } .strip .btn:focus-visible { outline-color: var(--color-accent); }
+@media (max-width: 60rem) { .strip { grid-template-columns: 200px minmax(0, 1fr); padding-inline: var(--space-lg); } .strip .btn { grid-column: 1 / -1; justify-self: start; } }
 .live__table { width: 100%; margin-top: var(--space-2xl); border-collapse: collapse; }
 .live__table th, .live__table td { text-align: left; font-weight: 400; }
 .live__table thead th { height: 48px; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
@@ -375,6 +379,7 @@ th { font-weight: 500; }
   .bench__foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47rem) { .nav nav a.nav__more { display: none; } }
+@media (max-width: 24rem) { .nav nav:has(.nav__live + .nav__more + a) .nav__live { display: none; } }
 @media (max-width: 40rem) {
   .hero__actions { width: 100%; } .hero__actions .btn { flex: 1; padding: 0 var(--space-xs); }
   .worlds__bar { grid-template-columns: minmax(0, 1fr); } .worlds__bar .seg, .worlds__bar .btn { justify-self: stretch; }
@@ -411,6 +416,7 @@ th { font-weight: 500; }
 @media (max-width: 40rem) {
   .paper { padding: var(--space-lg) var(--space-md); }
   .slip__cup .cup, .spouts { width: 160px; } .side__end { display: grid; } .slip__cup p { min-height: 0; }
+  .strip { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg) var(--space-md); } .strip .btn { justify-self: stretch; }
   .live__table thead { display: none; } .live__table tbody tr { display: grid; gap: var(--space-md); padding-block: var(--space-md); border-top: 1px solid var(--color-rule-2); }
   .live__table tbody th, .live__table tbody td { width: auto; height: auto; padding: 0; border: 0; } .live__table tbody td::before { content: attr(data-who); display: block; margin-bottom: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
   .live__where { grid-template-columns: minmax(0, 1fr); gap: 0; } .live__where dd { margin-bottom: var(--space-sm); }

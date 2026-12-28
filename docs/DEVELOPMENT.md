@@ -86,6 +86,10 @@ npm run build      # type check, build and prerender into dist/
 npm run e2e        # needs the build and Google Chrome; accessibility, keyboard, four screen sizes
 ```
 
+### The live data page
+
+`web/live/` asks public nodes of BNB Smart Chain testnet, in the browser. [`read.ts`](../web/src/live/read.ts) puts all 1,152 questions about access rights into one call, so all answers come from one block, and gets all 39 receipts in one request. If a node does not answer, it asks the next one. The addresses, the opened amounts and the transactions to compare with come from `live.json` and `record.json`, which `npm run data` writes. Each part of the page says whether it is live or recorded. `npm run e2e` tests it with stand-ins for the nodes, including one that gives a charity a right it should not have.
+
 ### The send page
 
 `web/send/` is a page on which a visitor ticks cards, seals the list in the browser and sends it to a practice season. It is part of the build only when `web/src/data/practice.json` names a season, as it does now. `npm run e2e` tests it with stand-ins for Zama, the node and the wallet. To run it with real encryption, a throw-away wallet and a local copy of the testnet:

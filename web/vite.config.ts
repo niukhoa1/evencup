@@ -12,7 +12,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
     worker: { format: "es" },
     build: {
       target: "es2023", assetsInlineLimit: 0, chunkSizeWarningLimit: 6000,
-      ...(!isSsrBuild && { rolldownOptions: { input: practice ? ["index.html", "send/index.html"] : ["index.html"] } }),
+      ...(!isSsrBuild && { rolldownOptions: { input: ["index.html", "live/index.html", ...(practice ? ["send/index.html"] : [])] } }),
     },
   };
 });

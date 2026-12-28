@@ -3,6 +3,7 @@
 //   answers.json  the answers, which the page loads only after a guess
 //   tests.json    the test functions shown next to each rule, copied from the contract tests
 //   live.json     the season that ran on the public testnet
+//   record.json   the same season for the live data page: who took part, the opened amounts and every transaction
 //   broken.json   the ways in which the contracts were broken on purpose, and how many a test noticed
 import { readFileSync, writeFileSync } from "node:fs";
 import { rules } from "../src/content/evidence.ts";
@@ -24,14 +25,16 @@ const SEASON = ["what", "date", "forkBlock", "cards", "seats", "unit", "limits",
 const MONTH = ["month", "asked", "clinic", "sealedAmounts", "acceptedBit", "exampleCiphertext", "commitment"];
 const ENTRY = ["month", "title", "from", "gas", "calldataBytes", "block", "localHash", "events", "zamaEvents"];
 
-/** What the page says about the public season. The unit amounts are open because the families are invented. */
-function live() {
-  const s = JSON.parse(read("measure/live-season.json"));
-  // The transaction in which the public amount arrived. Sometimes a stranger sent it.
-  const payment = (key: string) => s.payouts[key].hash ?? s.transactions.find((t: any) => t.key === key && !t.failed).hash;
-  // The record uses the contracts' words, the page its own.
-  const words = (title: string) => title.replace(/^Round /, "Month ").replace("pay the operator", "payment to the payout operator").replace(": withdraw", ": ask for the withdrawal")
+const s = JSON.parse(read("measure/live-season.json"));
+/** The transaction in which the public amount arrived. Sometimes a stranger sent it. */
+const payment = (key: string) => s.payouts[key].hash ?? s.transactions.find((t: any) => t.key === key && !t.failed).hash;
+/** The record uses the contracts' words, the page its own. */
+const words = (title: string) => title.replace(/^Round /, "Month ").replace("pay the operator", "payment to the payout operator").replace(": withdraw", ": ask for the withdrawal")
     .replace("Tie vault to season", "Connect vault and season").replace("Mint test dollars for the float", "Sponsor: mint test dollars").replace("Approve float", "Sponsor: approve").replace("Pay float", "Sponsor: pay the advance").replace("Refund 1", "Sponsor gets the advance back");
+const arrivedIn = (t: any) => t.failed && { arrivedIn: payment(t.key.split(" ")[0]) };
+
+/** What the home page says about the public season. The unit amounts are open because the families are invented. */
+function live() {
   return {
     date: s.date.slice(0, 10), minutes: s.roundSeconds / 60, fee: Number(s.totalFee).toFixed(4),
     season: s.addresses.season, vault: s.addresses.vault, refunded: Number(s.payouts["refund-0"].amount) / 1e6,
@@ -40,7 +43,16 @@ function live() {
       families: r.opened.units.filter(Boolean).length, paid: r.opened.units.reduce((a: number, b: number) => a + b, 0) * 100,
       accepted: r.opened.accepted.filter(Boolean).length, denied: r.opened.deniedByAccessList,
     })),
-    transactions: s.transactions.map((t: any) => ({ title: words(t.title), hash: t.hash, ...(t.failed && { arrivedIn: payment(t.key.split(" ")[0]) }) })),
+    transactions: s.transactions.map((t: any) => ({ title: words(t.title), hash: t.hash, ...arrivedIn(t) })),
+  };
+}
+
+/** What the live data page needs to ask the chain about the same season, and to compare the answers with. */
+function record() {
+  return {
+    ...only(s.addresses, ["operator", "sponsor", "charities"]),
+    units: s.rounds.map((r: any) => r.opened.units),
+    transactions: s.transactions.map((t: any) => ({ title: words(t.title), who: t.from, block: t.block, gas: t.gas, feeWei: t.feeWei, hash: t.hash, ...arrivedIn(t) })),
   };
 }
 
@@ -49,6 +61,7 @@ export function build() {
   const { breakages, noticed } = JSON.parse(read("contracts/breakages/results.json"));
   return {
     live: live(),
+    record: record(),
     broken: { breakages, noticed, what: JSON.parse(read("contracts/breakages/breakages.json")).map((b: any) => b.what) },
     season: {
       ...only(recorded, SEASON),

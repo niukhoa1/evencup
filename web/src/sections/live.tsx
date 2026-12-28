@@ -13,6 +13,11 @@ export function Live() {
         <h2>A whole season ran on BNB Smart Chain testnet</h2>
         <p className="lead">In public every month looks the same: {figure(live.months[0].withdrawn)}. The payout operator opened a different total each time. The charities tried to open an amount and were refused.</p>
       </div>
+      <div className="strip">
+        <svg viewBox="0 0 238 58" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((y) => <path key={y} className={y === 5 ? "is-open" : ""} d={Array.from({ length: 24 }, (_, x) => `M${x * 10} ${y * 10}h8v8h-8z`).join("")} />)}</svg>
+        <p><strong>192 sealed amounts, six readers.</strong> Your browser asks the chain who may open each one, and shows every answer.</p>
+        <a className="btn btn--stock" href="./live/">Open the live data</a>
+      </div>
       <table className="live__table">
         <thead><tr><th scope="col">Month</th><th scope="col">Everyone sees</th><th scope="col">Only the payout operator could open</th><th scope="col">The charities could open</th></tr></thead>
         <tbody>

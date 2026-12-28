@@ -24,6 +24,8 @@ On 26 December 2026 a whole season ran on BNB Smart Chain testnet: 39 transactio
 - After the season the sponsor got its 28,800 back. All 57,600 test dollars that went in came out again: this refund and three withdrawals of 9,600. Paying the families is the operator's step outside the chain.
 - Zama's key holders take [at most 50 values in one request by default](https://docs.zama.org/protocol/changelog). [`opening.ts`](../measure/opening.ts) asks for 16 at a time.
 
+You can ask the chain yourself, without a key or a wallet: [the live data page](https://niukhoa1.github.io/evencup/live/) reads who may open each amount and compares all 39 transactions with this record.
+
 The full record is in [`live-season.json`](../measure/live-season.json). [`check.ts`](../measure/check.ts) compares it with the public chain and needs no key: every transaction, the deployed code and its settings, the payments, and who may open each amount and each charity's last answer. It also shows that the opened amounts follow from the published lists. Opening them again takes the owner's key, as it should.
 
 ## Gas, measured on a local copy

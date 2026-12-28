@@ -76,7 +76,7 @@ const app = practice
 
 export const path = [
   { title: "Ready: contracts and tests", text: "48 tests, and 25 deliberate breakages that are all noticed. Token, limits, seats and month length are settings of each season." },
-  { title: "Ready: a full public season", text: "39 transactions on BNB Smart Chain testnet, with verified source and a check that anyone can run without a key." },
+  { title: "Ready: a full public season", text: "39 transactions on BNB Smart Chain testnet, with verified source and a live page that compares them with the chain." },
   { title: "Ready: mainnet addresses", text: "The contracts choose Zama's addresses by chain. The version we use already includes BNB Smart Chain mainnet." },
   app,
   { title: "Next: private payout checks", text: "Charities check the payouts together, while the real total stays private." },

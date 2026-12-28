@@ -153,9 +153,10 @@ test("the cup stops at its line", async ({ page }) => {
   await expect(slip).toHaveText("0 test dollars");
 });
 
-for (const path of practice ? ["/", "/send/"] : ["/"]) for (const size of sizes) {
+for (const path of ["/", "/live/", ...(practice ? ["/send/"] : [])]) for (const size of sizes) {
   test(`${path} ${size.width}: nothing moves while the page loads`, async ({ page }) => {
     await page.setViewportSize(size);
+    await page.route(/publicnode\.com|bnbchain\.org/, (r) => r.abort()); // live.spec.ts answers for the nodes
     await page.route("**/*.woff2", async (r) => { await new Promise((go) => setTimeout(go, 300)); await r.continue(); }); // so the fallback font is always seen first
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);

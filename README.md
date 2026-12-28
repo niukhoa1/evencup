@@ -56,12 +56,14 @@ The last step matters more than it looks. If the exact total were public, a char
 
 Guessing gets about 6 of 12, and the page tells you when your score is just luck. The answers were drawn at random. Before the lists were encrypted we fixed a fingerprint of the answers, called a hash, and your browser checks it. [How the test was recorded](docs/EVIDENCE.md#the-test-on-the-site)
 
+**Then ask the chain.** On [the live data page](https://niukhoa1.github.io/evencup/live/) your browser asks BNB Smart Chain testnet who may open each of the 192 sealed amounts of a finished season. The clinic, the food bank, the refugee project, the sponsor and the public may open none, and the payout operator may open all of them. One more button compares all 39 transactions of that season with the chain. It needs no wallet.
+
 **Then send a list yourself.** On [the send page](https://niukhoa1.github.io/evencup/send/) you tick cards for the clinic, and your browser encrypts all 64 answers. The [season contract on BNB Smart Chain testnet](https://testnet.bscscan.com/address/0xd7d76e9855b5cc0682f39d022a52966bfd2cbb5b) checks the sealed list before anything is sent, and you need no wallet up to that point. With a wallet and a little test BNB you can send it and open your own answer ([an example](https://testnet.bscscan.com/tx/0xfd047c17292dfb5ab815e21744d92d7913369b51467f06c3059363542547ac7c)). Everybody can see that your wallet sent a list. Your ticks and their number stay sealed. The season is open to anybody, with example cards and test money.
 
 ## Architecture
 
 ![People on top: charities, sponsor, families, operator. In the middle, on BNB Smart Chain testnet: the Evencup contract, the PayoutVault contract and a confidential token. Below, the Zama Protocol: relayer, coprocessors and key holders.](docs/diagrams/system-architecture.svg)
-*The whole system. We wrote the dark boxes. There is no backend and no database: the state is on the chain, and the home page only shows records.*
+*The whole system. We wrote the dark boxes. There is no backend and no database: the state is on the chain, the home page shows records, and the live data page reads the chain in your browser.*
 
 1. The charity's computer encrypts the list. Zama checks its proof and signs that it is well formed.
 2. The charity sends the sealed list to the `Evencup` contract.
@@ -165,7 +167,7 @@ contracts/
   test/         48 tests; WhatACharitySees.t.sol holds the main promise
   breakages/    breaks the contracts in 25 ways and checks that a test notices each one
 measure/        runs and records seasons on a local fork and on the public testnet
-web/            the site and the test "Can you tell who helped?"
+web/            the site: the test "Can you tell who helped?", the live data page and the send page
 docs/           architecture, contracts, confidentiality, evidence, development
   diagrams/     every diagram, drawn by draw.mjs
 ```
@@ -194,7 +196,7 @@ cast call 0x6808bc2e9e01916a5f223d03cc3a6651bc3e1d19 "closedRounds()(uint8)" \
 
 ## Path to mainnet
 
-- **Done:** contracts and tests, the public test on the site, a full season on the public testnet, verified source, and a page that seals a list in the browser and sends it.
+- **Done:** contracts and tests, the public test on the site, a full season on the public testnet, verified source, a page that reads the live access rights from the chain, and a page that seals a list in the browser and sends it.
 - **Ready for mainnet settings:** the contracts pick Zama's addresses by chain ID, and the version we use already includes BNB Smart Chain mainnet. Token, limits, seats and length of a round are settings of each season.
 - **Next:** private payout checks for the charities, a pilot with charities, a security audit, and then mainnet.
 
