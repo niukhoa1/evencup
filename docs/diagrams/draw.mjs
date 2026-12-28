@@ -31,7 +31,7 @@ export const diagrams = {
       box(90, 604, 222, 94, "other", "Relayer", ["Has each sealed list", "checked and signed."]),
       box(389, 604, 222, 94, "other", "Coprocessors", ["Do the sums on values", "they cannot read."]),
       box(688, 604, 222, 94, "other", "Key holders", ["Open a value only if the", "chain's access list says so."]),
-      box(70, 742, 860, 44, "ours", "", []), text(90, 769, "The site", { size: 16, weight: 600, fill: C.boardType }), text(166, 769, "Static pages on GitHub Pages with recorded seasons. No server, no database, no connection to a chain.", { size: 14, fill: C.boardMuted }),
+      box(70, 742, 860, 44, "ours", "", []), text(90, 769, "The site", { size: 16, weight: 600, fill: C.boardType }), text(166, 769, "Static pages on GitHub Pages. No server, no database. Your browser asks the public testnet directly.", { size: 14, fill: C.boardMuted }),
       legend(70, 818, ["sealed", "open", "off", "ours", "other", "person"]),
     ]),
 
